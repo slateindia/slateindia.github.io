@@ -1,8 +1,8 @@
 /**
  * In-browser scientific engine (static deployment). Author: Kishan Tiwari.
- * A line-by-line port of backend/app/science.py and backend/app/main.py: same event definition, thresholds, SACT,
- * TRIGRS factor of safety and ML inference, computed from the exported data in /data. Verified against the Python
- * backend by scripts/verify_static.mjs. Research model output. Not an official landslide warning.
+ * Rainfall-event state, thresholds, SACT, the TRIGRS factor of safety and the tree-ensemble nowcasts, computed from
+ * the static files in /data. Tested against the independent Python reference (reference/reference.py) by
+ * verification/verify.mjs: npm run verify. Research model output. Not an official landslide warning.
  */
 export const DISCLAIMER = "Research model output. Not an official landslide warning.";
 export const ML: Record<string, string> = { lr: "LR", rf: "RF", xgboost: "XGBoost", lightgbm: "LightGBM", catboost: "CatBoost", pi_gbm: "PI-GBM" };
@@ -145,10 +145,12 @@ export function predictEstimator(e: any, x: number[]): number {
   }
   switch (e.type) {
     case "xgb": {
-      let m = 0;
+      // Same order as the library: the float32 sum starts at the base margin, -logf(1/base_score - 1), the trees are
+      // added one by one, and the logistic function is evaluated in float32. Float addition is not associative, so
+      // adding the base margin last changes the last digits of most scores.
+      let m = f32(-Math.log(f32(f32(1 / f32(e.base_score)) - 1)));
       for (const tr of e.trees) { let i = 0; while (tr.l[i] !== -1) i = f32(x[tr.f[i]]) < tr.t[i] ? tr.l[i] : tr.r[i]; m = f32(m + tr.t[i]); }
-      const bm = f32(Math.log(e.base_score / (1 - e.base_score)));
-      return f32(1 / (1 + Math.exp(-f32(m + bm))));
+      return f32(1 / f32(1 + f32(Math.exp(-m))));
     }
     case "lgbm": {
       let s = 0;
@@ -207,6 +209,12 @@ async function dayState(date: string, models: string[] = []) {
   return s;
 }
 export const _dayState = dayState; // for verification
+/** Hooks for the verification, benchmark and retrospective scripts (not used by the interface). */
+export const _internals = {
+  dayFeatures, scoreModel, params, cells: cellsP, model: modelP, rainIndex,
+  clearDays: () => dayCache.clear(),
+  clearAll: () => { dayCache.clear(); memo.clear(); },
+};
 
 function inSampleNote(date: string) {
   const y = +date.slice(0, 4);
@@ -361,7 +369,7 @@ async function whySusceptibility(lat: number, lon: number) {
 
 async function history(E: number, D: number, cellId: number) {
   const h = await J("why/history.json");
-  if (D <= 0) return { in_event: false, text: `No rainfall event was ongoing. In the paper's monitored cell-days, ${h.no_event_landslides} of ${h.total_landslides} recorded landslide days also fell outside a rainfall event, which event-based thresholds cannot flag.` };
+  if (D <= 0) return { in_event: false, text: `No rainfall event was ongoing. In the study's monitored cell-days, ${h.no_event_landslides} of ${h.total_landslides} recorded landslide days also fell outside a rainfall event, which event-based thresholds cannot flag.` };
   const bin = (edges: number[], v: number) => { let i = 0; while (i + 1 < edges.length && v >= edges[i + 1]) i++; return i; };
   const ei = bin(h.E_edges, E), di = bin(h.D_edges, D);
   const eLo = h.E_edges[ei], eHi = h.E_edges[ei + 1], dLo = h.D_edges[di], dHi = h.D_edges[di + 1];
@@ -371,7 +379,7 @@ async function history(E: number, D: number, cellId: number) {
   return { in_event: true, E_range: [eLo, eHi ?? null], D_range: [dLo, dHi ? dHi - 1 : null], similar_days: n, similar_landslide_days: k,
     rate: n ? k / n : null, overall_rate: h.total_event_landslides / h.total_event_days, scope: h.scope,
     cell_days_at_or_above: cellDays, cell_record_days: h.cell_exceed.days,
-    text: `Similar event conditions (E ${eLo}${eHi ? `-${eHi}` : "+"} mm, D ${dLo}${dHi ? `-${dHi - 1}` : "+"} days) occurred on ${n.toLocaleString()} monitored cell-days in 2007-2025, ` +
+    text: `Similar event conditions (E ${eLo}${eHi ? `-${eHi}` : "+"} mm, D ${dLo}${!dHi ? "+ days" : dHi - 1 > dLo ? `-${dHi - 1} days` : dLo === 1 ? " day" : " days"}) occurred on ${n.toLocaleString()} monitored cell-days in 2007-2025, ` +
       `of which ${k} had a recorded landslide (${n ? ((100 * k) / n).toFixed(2) : "n/a"} %, against ${((100 * h.total_event_landslides) / h.total_event_days).toFixed(2)} % for all event cell-days).` +
       (cellDays !== null ? ` At this rainfall cell, event rainfall of at least ${eLo} mm occurred on ${cellDays.toLocaleString()} of ${h.cell_exceed.days.toLocaleString()} days in 1991-2025.` : "") };
 }
@@ -410,7 +418,7 @@ export async function route(path: string, q: Record<string, any> = {}, body?: an
     const alert = Array.from(sc, (v) => v >= cut); const sorted = Array.from(sc).sort((a, b) => a - b);
     const qt = (p: number) => { const h = (sorted.length - 1) * p, lo = Math.floor(h); return sorted[lo] + (h - lo) * ((sorted[lo + 1] ?? sorted[lo]) - sorted[lo]); };
     return { installed: true, model: meta.model_name, date: q.date, mode, cut,
-      cut_definition: mode === "operating" ? meta.operating_cut_method : meta.cut5_method + " (the paper's 5 % alert budget; about 5 % of calibration cell-days, not a 5 % probability)",
+      cut_definition: mode === "operating" ? meta.operating_cut_method : meta.cut5_method + " (the study's 5 % alert budget; about 5 % of calibration cell-days, not a 5 % probability)",
       n_cells: s.n, n_alerted: alert.filter(Boolean).length, alerted_share: alert.filter(Boolean).length / s.n,
       score_stats: { min: sorted[0], median: qt(0.5), p95: qt(0.95), max: sorted[sorted.length - 1] }, output: meta.output, note: inSampleNote(q.date), disclaimer: DISCLAIMER,
       geojson: geo(s, (j) => ({ score: sc[j], alert: alert[j], state: s.C.state[j], R0: s.f.R0[j] })) };

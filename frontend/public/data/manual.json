@@ -3,7 +3,7 @@
 "blocks": [
 {
 "t": "p",
-"text": "Slope Landslide Analytics and Triggering Explorer, version 1.0.0. Author: Kishan Tiwari (kishantiwari@iitkgp.ac.in)."
+"text": "Slope Landslide Analytics and Triggering Explorer, version 1.1.0. Author: Kishan Tiwari (kishantiwari@iitkgp.ac.in)."
 },
 {
 "t": "note",
@@ -32,7 +32,7 @@
 },
 {
 "t": "p",
-"text": "Every number in SLATE is computed from the study's archived data and calibrated models. All computation runs in your web browser, so no server processes your queries. The browser engine was verified against the study's Python code: event rainfall, event duration, antecedent rainfall, the TRIGRS factor of safety and every threshold decision are identical, and machine-learning scores agree to within 1e-6 with no change in any alert."
+"text": "Every number in SLATE is computed from the study's archived data and calibrated models. All computation runs in your web browser, so no server processes your queries. The browser engine was verified against the study's Python code: event rainfall, event duration, antecedent rainfall, the TRIGRS factor of safety and every threshold decision are identical, and machine-learning scores agree to the last digit that each library carries, with no change in any alert."
 },
 {
 "t": "h2",
@@ -55,17 +55,25 @@
 },
 {
 "t": "p",
-"text": "Every page has the same structure:"
+"text": "The tools that show a map (Analyze a location, Susceptibility, Rainfall thresholds, ML nowcast, Two-tier map, Historical events) share one workspace layout:"
 },
 {
 "t": "ul",
 "items": [
-"**Navigation bar** (top): links to all pages. The SLATE logo returns to the dashboard.",
-"**Controls** (above the map): date, model, method and display options.",
-"**Map** (left or centre): click a cell to inspect it. The basemap selector switches between a grey OpenStreetMap background and no background; state boundaries can be turned on or off. Use the + and − buttons or the mouse wheel to zoom.",
-"**Analysis panel** (right, or below on phones): values for the selected cell, model information and caveats.",
+"**Navigation bar** (top): the pages are grouped as *Explore* (the map tools), *Evidence* (model comparison, leakage audit, sensitivity) and *Methods* (PIBE explainer, methods, user manual), followed by *Data* and *About*. The **Analyze a location** button is always visible. The SLATE logo returns to the home page. On a phone the same links open from the menu button.",
+"**Toolbar** (above the map): date, model, method and display options for the page.",
+"**Map** (fills the window): click a cell to inspect it. The layers button in the corner of the map switches the grey OpenStreetMap background and the state boundaries on or off. Use the + and - buttons or the mouse wheel to zoom. The legend sits in the top left corner of the map.",
+"**Side panel** (right, or below the map on phones): values for the selected cell, model information and caveats. While a result is being computed the panel names the step and shows a progress bar.",
 "**Disclaimer**: every page that shows model output repeats that it is research model output and not an official warning."
 ]
+},
+{
+"t": "p",
+"text": "The address in the browser records the selected date, model and location, so a view can be bookmarked or shared as a link."
+},
+{
+"t": "p",
+"text": "The evidence, methods and data pages are reading pages with tables and charts and no map."
 },
 {
 "t": "h3",
@@ -74,7 +82,7 @@
 },
 {
 "t": "p",
-"text": "Date fields accept any day in the archived IMD record (1991-01-01 to 2025-12-31). SLATE never substitutes another date: if a date is outside the record, it says so. Two notes appear automatically when relevant:"
+"text": "Date fields accept any day in the archived IMD record (1991-01-01 to 2025-12-31). The arrows beside the date step one day back or forward, and the *Key dates* list jumps to four documented disasters (Kedarnath 17 June 2013, Kerala 16 August 2018, Himachal Pradesh 10 July and 14 August 2023). SLATE never substitutes another date: if a date is outside the record, it says so. Two notes appear automatically when relevant:"
 },
 {
 "t": "ul",
@@ -140,12 +148,12 @@
 },
 {
 "t": "h3",
-"text": "3.1 Dashboard",
-"id": "3-1-dashboard"
+"text": "3.1 Home",
+"id": "3-1-home"
 },
 {
 "t": "p",
-"text": "The dashboard shows the national PIBE susceptibility map, links to the main tools and a short summary of the study. Use it as a starting point. **Analyze a location** opens the flagship workflow."
+"text": "The home page shows the national PIBE susceptibility map, links to the main tools, the headline numbers of the study and the checks that make the results verifiable. Use it as a starting point. **Analyze a location** opens the flagship workflow."
 },
 {
 "t": "h3",
@@ -159,10 +167,10 @@
 {
 "t": "ol",
 "items": [
-"Click the map, or type a latitude and longitude.",
-"Choose a date.",
-"Choose the Tier 1 threshold (frequentist E-D, MaCumBA-type or SACT) and the nowcast model (PI-GBM by default).",
-"Press **ANALYZE**."
+"The page opens with an example (near Shimla, Himachal Pradesh, on 10 July 2023), or with the place and day of the link that brought you there.",
+"Click the map: the report for that place is computed at once, and the 0.25° rainfall cell that supplies its rainfall is outlined. Alternatively, type a latitude and longitude and press **Analyze**.",
+"Choose a date. The report updates at once.",
+"At the top of the report, choose the rainfall threshold (frequentist E-D, MaCumBA-type or SACT) and the nowcast model (PI-GBM by default). The report updates at once."
 ]
 },
 {
@@ -179,7 +187,7 @@
 "**ML nowcast**: the model score, whether it is above the model's operating cut and the 5 % budget cut, and its percentile among all cells that day.",
 "**Two-tier research result**: the research priority category (Section 3.6).",
 "**Why does this cell have this result?** A scientific decomposition (Section 3.3).",
-"**Model information and limitations** relevant to the result."
+"**Model information and limitations** relevant to the result. Detailed tables (all thresholds, rainfall inputs, nowcast detail, limitations) open from the collapsible headings at the bottom of the panel."
 ]
 },
 {
@@ -246,7 +254,7 @@
 "**The event rainfall-duration (E-D) chart**, with all published thresholds (dashed), the recalibrated frequentist and MaCumBA-type thresholds and the SACT curve for the cell's A30, MAP and S. The black dot marks the selected cell-day when an event is ongoing.",
 "**A table of historical threshold exceedance**, with each threshold in millimetres and the margin above or below it.",
 "**The SACT equation**, its parameters and their 95 % intervals.",
-"**A what-if calculator**: enter E, D, A30, MAP and S to evaluate every threshold.",
+"**Try your own values**: enter E, D, A30, MAP and S to evaluate every threshold.",
 "**Event-only performance**: skill on all days versus rainfall-event days only."
 ]
 },
@@ -634,11 +642,11 @@
 },
 {
 "t": "p",
-"text": "The source code, data export and verification scripts are available at https://github.com/slateindia/slateindia.github.io. The analysis data package, including the harmonised inventory, predictor table, folds, predictions, grids and scripts, is archived on Zenodo."
+"text": "The source code, the published data archive, an independent Python reference implementation and the verification scripts are available at https://github.com/slateindia/slateindia.github.io. The browser engine is tested against the Python reference on 232,224 cell-days (48 dates, every study cell, 16 quantities): rainfall-event features agree exactly, model scores agree to the last digit that each library carries (the XGBoost scores are identical bit for bit on more than 99.99 % of cell-days), and no alert decision differs. The command `npm run verify` repeats the test. The analysis data package, including the harmonised inventory, predictor table, folds, predictions, grids and scripts, is archived on Zenodo."
 },
 {
 "t": "p",
-"text": "Please cite SLATE as: Tiwari K (2026) SLATE: Slope Landslide Analytics and Triggering Explorer, version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.23068753"
+"text": "Please cite SLATE as: Tiwari K (2026) SLATE: Slope Landslide Analytics and Triggering Explorer, version 1.1.0. Zenodo. https://doi.org/10.5281/zenodo.23068752"
 },
 {
 "t": "p",

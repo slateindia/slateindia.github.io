@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use SLATE, please cite it as below."
 title: "SLATE: Slope Landslide Analytics and Triggering Explorer"
-version: "1.0.0"
-doi: 10.5281/zenodo.23068753
-date-released: 2026-09-30
+version: "1.1.0"
+doi: 10.5281/zenodo.23068752
+date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/slateindia/slateindia.github.io"
 url: "https://slateindia.github.io"

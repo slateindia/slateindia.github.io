@@ -1,15 +1,17 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ArrowRight } from "@phosphor-icons/react";
 import MapView, { Legend } from "@/components/MapView";
-import { Card, Disclaimer } from "@/components/ui";
+import SiteFooter from "@/components/SiteFooter";
 import { get, suscPng, SUSC_COLORS } from "@/lib/api";
 
-const CARDS: [string, string, string][] = [
-  ["/susceptibility", "Susceptibility", "Where are landslides more likely to occur?"],
-  ["/thresholds", "Rainfall triggering", "Are rainfall conditions associated with historical landslide triggering?"],
-  ["/nowcast", "ML nowcast", "Which areas receive elevated model-based priority?"],
-  ["/events", "Historical events", "Explore major rainfall-triggered landslide events."],
+const ROUTES: [string, string, string][] = [
+  ["/susceptibility", "Susceptibility", "Where are slopes predisposed to fail?"],
+  ["/thresholds", "Rainfall thresholds", "Does this rainfall resemble conditions that triggered landslides before?"],
+  ["/nowcast", "ML nowcast", "Which rainfall cells rank highest on a given day?"],
+  ["/two-tier", "Two-tier map", "Where do thresholds, nowcast and susceptibility agree?"],
+  ["/events", "Historical events", "How did the models behave in Kerala 2018 and Himachal Pradesh 2023?"],
 ];
 
 export default function Home() {
@@ -20,44 +22,57 @@ export default function Home() {
     get("/api/comparison").then((c) => setN(c.numbers)).catch(() => null);
   }, []);
   const bounds: [number, number, number, number] | null = L ? [L.west, L.north - L.nrows * L.res, L.west + L.ncols * L.res, L.north] : null;
+  const stats: [string, string][] = n ? [
+    [n.n_records_clean, "landslide records, 1995 to 2025"],
+    ["35 years", "of daily rainfall on a 0.25° grid"],
+    [`${n.pop_exposed_total} million`, "people in the two highest susceptibility classes"],
+    [n.n_test_days, "cell-days in the independent test period"],
+  ] : [];
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col md:flex-row md:items-center gap-4">
-        <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/brand/slate-logo-1200.png`} alt="SLATE: Slope Landslide Analytics and Triggering Explorer" className="w-full max-w-[360px] h-auto" />
-        <div>
-        <h1 className="text-2xl font-semibold">SLATE <span className="font-normal text-muted">· Slope Landslide Analytics and Triggering Explorer</span></h1>
-        <p className="text-muted">Interactive susceptibility, rainfall-triggering thresholds and machine-learning nowcasts. An interactive research platform for landslide susceptibility and rainfall-triggering analysis.</p>
-        </div>
-      </div>
-      <Disclaimer strong />
-      <div className="grid lg:grid-cols-[1fr,380px] gap-4">
-        <div className="relative">
-          <MapView image={bounds ? { url: suscPng("pibe", "class"), bounds } : null} className="h-[68vh]" />
-          <div className="absolute bottom-8 right-2 bg-white/90 border border-line rounded p-2">
-            <Legend title="PIBE susceptibility (area share)" items={(L?.classes ?? []).map((c: string, i: number) => [SUSC_COLORS[i], `${c} (${L.class_area_share[i]} %)`])} />
+    <>
+      <main className="mx-auto max-w-7xl px-4 md:px-6">
+        <div className="grid gap-8 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-10">
+          <div className="flex flex-col">
+            <h1 className="max-w-[18ch] text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl">Landslide susceptibility and rainfall triggering across India</h1>
+            <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-muted">Explore where slopes are predisposed to fail and how any day's rainfall since 1991 compares with conditions that triggered landslides.</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Link href="/analyze" className="btn h-10 px-4">Analyze a location</Link>
+              <Link href="/manual" className="btn-quiet h-10 px-4">Read the manual</Link>
+            </div>
+            <nav className="mt-10 border-t border-line" aria-label="Tools">
+              {ROUTES.map(([h, t, q]) => (
+                <Link key={h} href={h} className="group flex items-center justify-between gap-4 border-b border-line py-3 transition-colors hover:bg-white">
+                  <span><span className="block text-sm font-medium">{t}</span><span className="block text-sm text-muted">{q}</span></span>
+                  <ArrowRight size={16} className="shrink-0 text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
+                </Link>
+              ))}
+            </nav>
+          </div>
+          <div className="overflow-hidden rounded-md border border-line bg-white">
+            <MapView className="h-[58dvh] min-h-[380px] lg:h-full" image={bounds ? { url: suscPng("pibe", "class"), bounds } : null}
+              legend={<Legend title="Susceptibility class, share of land area" items={(L?.classes ?? []).map((c: string, i: number) => [SUSC_COLORS[i], `${c} · ${L.class_area_share[i]} %`])} />} />
           </div>
         </div>
-        <div className="space-y-3">
-          {CARDS.map(([h, t, q]) => (
-            <Link key={h} href={h} className="block bg-white border border-line rounded p-3 hover:border-accent">
-              <div className="font-semibold text-accent">{t}</div>
-              <div className="text-sm text-muted">{q}</div>
-            </Link>
-          ))}
-          <Link href="/analyze" className="block bg-accent text-white rounded p-3 text-sm font-medium">Analyze a location →</Link>
-          <Link href="/manual" className="block bg-white border border-line rounded p-3 text-sm hover:border-accent"><span className="font-semibold text-accent">User manual</span> <span className="text-muted">· how to use SLATE and its scientific background (also as PDF)</span></Link>
-          {n && (
-            <Card title="Study at a glance (from the paper's outputs)">
-              <ul className="text-sm space-y-1 text-muted">
-                <li>{n.n_records_clean} harmonised landslide records ({n.year_min}-{n.year_max}); {n.n_pos_cells} recorded-positive 0.05° cells.</li>
-                <li>Tree ensembles: AUC about {n.auc_v0} under spatial-block cross-validation; PIBE AUC {n.auc_pibe}.</li>
-                <li>About {n.pop_exposed_total} million people live in High and Very high PIBE classes.</li>
-                <li>Threshold calibration 2007-2012; temporal holdout 2013-2025 ({n.n_test_1316} of {n.n_test_pos} landslide days in 2013-2016).</li>
-              </ul>
-            </Card>
-          )}
+        {n && (
+          <dl className="grid grid-cols-2 border-y border-line md:grid-cols-4 md:divide-x md:divide-line">
+            {stats.map(([v, l]) => (
+              <div key={l} className="px-1 py-5 md:px-5 md:first:pl-0">
+                <dd className="num text-2xl font-medium tracking-tight">{v}</dd>
+                <dt className="mt-1 text-sm text-muted">{l}</dt>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div className="grid gap-8 py-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <h2 className="text-xl font-semibold tracking-tight">What makes the results checkable</h2>
+          <div className="space-y-4 text-sm leading-relaxed text-muted">
+            <p><span className="font-medium text-ink">Computed in your browser.</span> Rainfall events, thresholds and six nowcast models are evaluated on your device from the archived data. The results match the study's reference implementation.</p>
+            <p><span className="font-medium text-ink">Tested against leakage.</span> The susceptibility input to the triggering models was trained only on landslides recorded before the test period. The <Link className="link" href="/leakage">leakage audit</Link> shows what changes when that rule is broken.</p>
+            <p><span className="font-medium text-ink">Uncertainty shown, limits stated.</span> Skill is reported with intervals, and separately for <Link className="link" href="/comparison">days within rainfall events</Link>, where thresholds discriminate far less.</p>
+          </div>
         </div>
-      </div>
-    </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

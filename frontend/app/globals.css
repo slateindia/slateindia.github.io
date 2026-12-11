@@ -2,7 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-select, input { background: white; }
-.btn { @apply bg-accent text-white text-sm px-3 py-1.5 rounded hover:opacity-90 disabled:opacity-50; }
-.field { @apply border border-line rounded px-2 py-1 text-sm; }
+@layer base {
+  :root { --font-sans: "IBM Plex Sans"; --font-mono: "IBM Plex Mono"; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-feature-settings: "tnum" 1; }
+  :focus-visible { outline: 2px solid #173f6b; outline-offset: 2px; }
+  ::selection { background: #cddcec; }
+}
+
+@layer components {
+  .field { @apply h-8 rounded-md border border-line bg-white px-2 text-sm text-ink transition-colors hover:border-faint; }
+  select.field { @apply pr-7; }
+  .btn { @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-accent px-3 text-sm font-medium text-white transition active:translate-y-px hover:bg-[#12335a] disabled:opacity-50; }
+  .btn-quiet { @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-line bg-white px-2.5 text-sm text-ink transition active:translate-y-px hover:border-faint; }
+  .label { @apply text-2xs font-medium text-muted; }
+  .link { @apply text-accent underline decoration-accent/30 underline-offset-2 hover:decoration-accent; }
+  .num { @apply font-mono tabular-nums; }
+}
+
+/* map chrome, matched to the interface */
+.maplibregl-ctrl-group { border-radius: 6px !important; box-shadow: 0 0 0 1px #dde3ea !important; }
+.maplibregl-ctrl-attrib { font-family: var(--font-sans); font-size: 10px; }
+.maplibregl-canvas { outline: none; }
+
+@keyframes slate-sweep { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.sweep { animation: slate-sweep 1.1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .sweep { animation: none; width: 100%; opacity: .5; } }

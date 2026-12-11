@@ -1,6 +1,6 @@
 {
   "name": "slate",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "author": "Kishan Tiwari <kishantiwari@iitkgp.ac.in>",
   "scripts": {
@@ -11,6 +11,9 @@
     "preview": "python -m http.server 3001 --directory out"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
     "maplibre-gl": "^4.7.1",
     "next": "14.2.35",
     "react": "18.3.1",

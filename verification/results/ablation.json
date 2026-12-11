@@ -1,0 +1,84 @@
+{
+ "cell_days": 232224,
+ "note": "tree ensembles evaluated in float64 throughout, compared with the original libraries",
+ "models": {
+  "xgboost": {
+   "max_difference": 0.11068785516905869,
+   "scores_differing_by_more_than_1e_6": 41283,
+   "operating_decisions_changed": 765,
+   "budget_decisions_changed": 234,
+   "split_tests": 552925344,
+   "split_decisions_changed": 385575,
+   "exact_ties": 385575,
+   "by_feature": {
+    "slope_rep": 3408,
+    "S": 2256,
+    "rl25_1d": 336,
+    "clay": 1776,
+    "sand": 240,
+    "map_mm": 96,
+    "rl25_3d": 96,
+    "doy_s": 362850,
+    "doy_c": 14514,
+    "A7": 1,
+    "ant30": 1,
+    "E_rl3": 1
+   }
+  },
+  "catboost": {
+   "max_difference": 0.0012976208636098913,
+   "scores_differing_by_more_than_1e_6": 1,
+   "operating_decisions_changed": 0,
+   "budget_decisions_changed": 0,
+   "split_tests": 464448000,
+   "split_decisions_changed": 1,
+   "exact_ties": 1,
+   "by_feature": {
+    "E": 1
+   }
+  },
+  "rf": {
+   "max_difference": 0.0008571428571428619,
+   "scores_differing_by_more_than_1e_6": 3,
+   "operating_decisions_changed": 0,
+   "budget_decisions_changed": 0,
+   "split_tests": 0,
+   "split_decisions_changed": 0,
+   "exact_ties": 0,
+   "by_feature": {}
+  },
+  "pi_gbm": {
+   "max_difference": 0.04684560206450866,
+   "scores_differing_by_more_than_1e_6": 41809,
+   "operating_decisions_changed": 256,
+   "budget_decisions_changed": 71,
+   "split_tests": 1025268960,
+   "split_decisions_changed": 410473,
+   "exact_ties": 410473,
+   "by_feature": {
+    "S": 2352,
+    "slope_rep": 3408,
+    "rl25_1d": 384,
+    "clay": 1968,
+    "rl25_3d": 192,
+    "sand": 336,
+    "map_mm": 48,
+    "FS": 219,
+    "doy_s": 382202,
+    "E": 3,
+    "doy_c": 19352,
+    "A7": 3,
+    "ant30": 4,
+    "E_rl3": 1,
+    "A3": 1
+   }
+  }
+ },
+ "xgboost_base_margin_last": {
+  "note": "float32 comparisons and sums as in the library, but base margin added after the trees and logistic function in float64",
+  "scores_changed": 216951,
+  "max_difference": 5.960464477539062e-7,
+  "operating_decisions_changed": 0,
+  "budget_decisions_changed": 0
+ }
+}

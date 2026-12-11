@@ -28,6 +28,6 @@ Author: Kishan Tiwari. The app implements, and does not alter, the methods of th
    three PIBE members, averaged, for a PIBE refit that reproduces the published map exactly (max difference 0.0);
    reporting covariates are fixed at national medians as for the map. Because PIBE averages member probabilities, the
    averaged log-odds contributions explain the members' behaviour rather than summing exactly to the ensemble score.
-   Historical context counts monitored cell-days of the paper's threshold panel (2007-2025) in the same event-rainfall and
+   Historical context counts monitored cell-days of the study's threshold panel (2007-2025) in the same event-rainfall and
    duration bin, the recorded landslide days among them, and the days in 1991-2025 on which the cell's event rainfall
    reached the bin's lower edge. Contributions describe model behaviour, not physical causation.

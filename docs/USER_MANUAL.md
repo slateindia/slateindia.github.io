@@ -1,6 +1,6 @@
 # SLATE User Manual
 
-Slope Landslide Analytics and Triggering Explorer, version 1.0.0. Author: Kishan Tiwari (kishantiwari@iitkgp.ac.in).
+Slope Landslide Analytics and Triggering Explorer, version 1.1.0. Author: Kishan Tiwari (kishantiwari@iitkgp.ac.in).
 
 > Research model output. Not an official landslide warning. SLATE is a research platform. Its maps, thresholds and nowcasts are model outputs for research, teaching and evaluation, not warnings issued by any authority.
 
@@ -14,7 +14,7 @@ SLATE answers three kinds of question:
 - **When** is rainfall comparable to conditions that triggered landslides in the past? This is answered by rainfall thresholds and machine-learning nowcasts on the 0.25° daily rainfall grid of the India Meteorological Department (IMD).
 - **How well** do the models perform, where do they fail, and why? Validation, uncertainty, sensitivity and a leakage audit are shown alongside every product.
 
-Every number in SLATE is computed from the study's archived data and calibrated models. All computation runs in your web browser, so no server processes your queries. The browser engine was verified against the study's Python code: event rainfall, event duration, antecedent rainfall, the TRIGRS factor of safety and every threshold decision are identical, and machine-learning scores agree to within 1e-6 with no change in any alert.
+Every number in SLATE is computed from the study's archived data and calibrated models. All computation runs in your web browser, so no server processes your queries. The browser engine was verified against the study's Python code: event rainfall, event duration, antecedent rainfall, the TRIGRS factor of safety and every threshold decision are identical, and machine-learning scores agree to the last digit that each library carries, with no change in any alert.
 
 ## 2. Getting started
 
@@ -24,17 +24,21 @@ SLATE runs in any current desktop or mobile browser (Chrome, Edge, Firefox, Safa
 
 ### 2.2 Layout
 
-Every page has the same structure:
+The tools that show a map (Analyze a location, Susceptibility, Rainfall thresholds, ML nowcast, Two-tier map, Historical events) share one workspace layout:
 
-- **Navigation bar** (top): links to all pages. The SLATE logo returns to the dashboard.
-- **Controls** (above the map): date, model, method and display options.
-- **Map** (left or centre): click a cell to inspect it. The basemap selector switches between a grey OpenStreetMap background and no background; state boundaries can be turned on or off. Use the + and − buttons or the mouse wheel to zoom.
-- **Analysis panel** (right, or below on phones): values for the selected cell, model information and caveats.
+- **Navigation bar** (top): the pages are grouped as *Explore* (the map tools), *Evidence* (model comparison, leakage audit, sensitivity) and *Methods* (PIBE explainer, methods, user manual), followed by *Data* and *About*. The **Analyze a location** button is always visible. The SLATE logo returns to the home page. On a phone the same links open from the menu button.
+- **Toolbar** (above the map): date, model, method and display options for the page.
+- **Map** (fills the window): click a cell to inspect it. The layers button in the corner of the map switches the grey OpenStreetMap background and the state boundaries on or off. Use the + and - buttons or the mouse wheel to zoom. The legend sits in the top left corner of the map.
+- **Side panel** (right, or below the map on phones): values for the selected cell, model information and caveats. While a result is being computed the panel names the step and shows a progress bar.
 - **Disclaimer**: every page that shows model output repeats that it is research model output and not an official warning.
+
+The address in the browser records the selected date, model and location, so a view can be bookmarked or shared as a link.
+
+The evidence, methods and data pages are reading pages with tables and charts and no map.
 
 ### 2.3 Dates
 
-Date fields accept any day in the archived IMD record (1991-01-01 to 2025-12-31). SLATE never substitutes another date: if a date is outside the record, it says so. Two notes appear automatically when relevant:
+Date fields accept any day in the archived IMD record (1991-01-01 to 2025-12-31). The arrows beside the date step one day back or forward, and the *Key dates* list jumps to four documented disasters (Kedarnath 17 June 2013, Kerala 16 August 2018, Himachal Pradesh 10 July and 14 August 2023). SLATE never substitutes another date: if a date is outside the record, it says so. Two notes appear automatically when relevant:
 
 - Dates in **2007-2012** lie in the calibration period, so threshold and machine-learning outputs for them are in-sample.
 - Dates **after 2016** lie after the end of the main dated landslide catalogue, so no catalogue evaluation exists for them.
@@ -56,18 +60,18 @@ Hover over dotted-underlined terms to see their definitions.
 
 ## 3. Pages and how to use them
 
-### 3.1 Dashboard
+### 3.1 Home
 
-The dashboard shows the national PIBE susceptibility map, links to the main tools and a short summary of the study. Use it as a starting point. **Analyze a location** opens the flagship workflow.
+The home page shows the national PIBE susceptibility map, links to the main tools, the headline numbers of the study and the checks that make the results verifiable. Use it as a starting point. **Analyze a location** opens the flagship workflow.
 
 ### 3.2 Analyze a location (flagship workflow)
 
 This page produces a full report for one place and one day.
 
-1. Click the map, or type a latitude and longitude.
-2. Choose a date.
-3. Choose the Tier 1 threshold (frequentist E-D, MaCumBA-type or SACT) and the nowcast model (PI-GBM by default).
-4. Press **ANALYZE**.
+1. The page opens with an example (near Shimla, Himachal Pradesh, on 10 July 2023), or with the place and day of the link that brought you there.
+2. Click the map: the report for that place is computed at once, and the 0.25° rainfall cell that supplies its rainfall is outlined. Alternatively, type a latitude and longitude and press **Analyze**.
+3. Choose a date. The report updates at once.
+4. At the top of the report, choose the rainfall threshold (frequentist E-D, MaCumBA-type or SACT) and the nowcast model (PI-GBM by default). The report updates at once.
 
 The report contains:
 
@@ -78,7 +82,7 @@ The report contains:
 - **ML nowcast**: the model score, whether it is above the model's operating cut and the 5 % budget cut, and its percentile among all cells that day.
 - **Two-tier research result**: the research priority category (Section 3.6).
 - **Why does this cell have this result?** A scientific decomposition (Section 3.3).
-- **Model information and limitations** relevant to the result.
+- **Model information and limitations** relevant to the result. Detailed tables (all thresholds, rainfall inputs, nowcast detail, limitations) open from the collapsible headings at the bottom of the panel.
 
 You can link directly to a report: `.../analyze/?lat=31.1&lon=77.2&date=2023-07-10`. The ML nowcast and two-tier pages provide such links for any clicked cell.
 
@@ -112,7 +116,7 @@ Click a rainfall cell and choose a date. The page shows:
 - **The event rainfall-duration (E-D) chart**, with all published thresholds (dashed), the recalibrated frequentist and MaCumBA-type thresholds and the SACT curve for the cell's A30, MAP and S. The black dot marks the selected cell-day when an event is ongoing.
 - **A table of historical threshold exceedance**, with each threshold in millimetres and the margin above or below it.
 - **The SACT equation**, its parameters and their 95 % intervals.
-- **A what-if calculator**: enter E, D, A30, MAP and S to evaluate every threshold.
+- **Try your own values**: enter E, D, A30, MAP and S to evaluate every threshold.
 - **Event-only performance**: skill on all days versus rainfall-event days only.
 
 Crossing a threshold means that rainfall conditions resemble those associated with past landslides. It does not mean a landslide will occur.
@@ -280,8 +284,8 @@ Label leakage controlled is not the same as a full historical hindcast: several 
 
 ## 7. Reproducibility and citation
 
-The source code, data export and verification scripts are available at https://github.com/slateindia/slateindia.github.io. The analysis data package, including the harmonised inventory, predictor table, folds, predictions, grids and scripts, is archived on Zenodo.
+The source code, the published data archive, an independent Python reference implementation and the verification scripts are available at https://github.com/slateindia/slateindia.github.io. The browser engine is tested against the Python reference on 232,224 cell-days (48 dates, every study cell, 16 quantities): rainfall-event features agree exactly, model scores agree to the last digit that each library carries (the XGBoost scores are identical bit for bit on more than 99.99 % of cell-days), and no alert decision differs. The command `npm run verify` repeats the test. The analysis data package, including the harmonised inventory, predictor table, folds, predictions, grids and scripts, is archived on Zenodo.
 
-Please cite SLATE as: Tiwari K (2026) SLATE: Slope Landslide Analytics and Triggering Explorer, version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.23068753
+Please cite SLATE as: Tiwari K (2026) SLATE: Slope Landslide Analytics and Triggering Explorer, version 1.1.0. Zenodo. https://doi.org/10.5281/zenodo.23068752
 
 Contact: Kishan Tiwari, kishantiwari@iitkgp.ac.in

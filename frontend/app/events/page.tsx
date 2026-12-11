@@ -1,14 +1,16 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import MapView, { Legend } from "@/components/MapView";
-import { Card, Disclaimer, PageHead, Status, Table } from "@/components/ui";
-import { get, RAIN_STOPS } from "@/lib/api";
+import { Pause, Play } from "@phosphor-icons/react";
+import MapView, { Legend, Ramp } from "@/components/MapView";
+import Workspace from "@/components/Workspace";
+import { Disclaimer, Field, Section, Seg, Status } from "@/components/ui";
+import { ALERT_COLOR, CAT_COLORS, fmt, get, RAIN_STOPS, SCORE_STOPS } from "@/lib/api";
 
-const VARS: Record<string, { label: string; color: any; legend: [string, string][] }> = {
-  rain: { label: "Daily rainfall (mm)", color: ["interpolate", ["linear"], ["get", "v"], ...RAIN_STOPS.flat()], legend: RAIN_STOPS.map(([v, c]) => [c, `${v} mm`]) },
-  pigbm: { label: "PI-GBM model score", color: ["interpolate", ["linear"], ["get", "v"], 0, "#f1f2f7", 0.2, "#a9acd3", 0.6, "#2f2a6b"], legend: [["#f1f2f7", "0"], ["#a9acd3", "0.2"], ["#2f2a6b", "0.6"]] },
-  sact: { label: "SACT probability given event", color: ["interpolate", ["linear"], ["get", "v"], 0, "#f1f2f7", 0.002, "#a9acd3", 0.008, "#2f2a6b"], legend: [["#f1f2f7", "0"], ["#a9acd3", "0.002"], ["#2f2a6b", "≥ 0.008"]] },
-  freq: { label: "Frequentist E-D exceeded", color: ["match", ["get", "v"], 1, "#2f2a6b", "#e7e9ee"], legend: [["#2f2a6b", "exceeded"], ["#e7e9ee", "not exceeded"]] },
+const VARS: Record<string, { label: string; color: any; legend: JSX.Element }> = {
+  rain: { label: "Daily rainfall", color: ["interpolate", ["linear"], ["get", "v"], ...RAIN_STOPS.flat()], legend: <Ramp title="Daily rainfall (mm)" stops={RAIN_STOPS.map((s) => s[1])} labels={["0", "25", "75", "150+"]} /> },
+  pigbm: { label: "PI-GBM score", color: ["interpolate", ["linear"], ["get", "v"], ...SCORE_STOPS.flat()], legend: <Ramp title="PI-GBM score" stops={SCORE_STOPS.map((s) => s[1])} labels={["0", "0.2", "0.5+"]} /> },
+  sact: { label: "SACT probability", color: ["interpolate", ["linear"], ["get", "v"], 0, "#eef2f6", 0.002, "#8fabc6", 0.008, "#173f6b"], legend: <Ramp title="SACT probability given an event" stops={["#eef2f6", "#8fabc6", "#173f6b"]} labels={["0", "0.002", "0.008+"]} /> },
+  freq: { label: "Frequentist E-D", color: ["match", ["get", "v"], 1, ALERT_COLOR, CAT_COLORS[1]], legend: <Legend title="Frequentist E-D threshold" items={[[ALERT_COLOR, "Exceeded"], [CAT_COLORS[1], "Not exceeded"]]} /> },
 };
 
 export default function Events() {
@@ -21,23 +23,22 @@ export default function Events() {
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { get("/api/events").then(setList).catch((e) => setErr(e.message)); }, []);
   useEffect(() => {
-    setEv(null);
+    setEv(null); setPlay(false);
     get(`/api/events/${id}`).then((e) => { setEv(e); const first = Object.values<any>(e.daily)[0]; setDay(Math.max(0, first.date.indexOf(e.wettest_days[0]))); }).catch((e) => setErr(e.message));
   }, [id]);
   const dates: string[] = ev ? Object.values<any>(ev.daily)[0].date : [];
   useEffect(() => {
     if (!play || !dates.length) return;
-    const t = setInterval(() => setDay((d) => (d + 1) % dates.length), 700);
+    const t = setInterval(() => setDay((d) => (d + 1) % dates.length), 600);
     return () => clearInterval(t);
   }, [play, dates.length]);
   const geo = useMemo(() => {
     if (!ev) return null;
-    const key = { rain: "rain", pigbm: "pigbm", sact: "sact", freq: "freq" }[v]!;
     return {
       type: "FeatureCollection",
       features: Object.entries<any>(ev.daily).map(([c, s]) => {
         const [la, lo] = ev.cell_coords[c];
-        return { type: "Feature", properties: { v: s[key][day] }, geometry: { type: "Polygon", coordinates: [[[lo - .125, la - .125], [lo + .125, la - .125], [lo + .125, la + .125], [lo - .125, la + .125], [lo - .125, la - .125]]] } };
+        return { type: "Feature", properties: { v: s[v][day] }, geometry: { type: "Polygon", coordinates: [[[lo - .125, la - .125], [lo + .125, la - .125], [lo + .125, la + .125], [lo - .125, la + .125], [lo - .125, la - .125]]] } };
       }),
     };
   }, [ev, day, v]);
@@ -47,41 +48,46 @@ export default function Events() {
     return [[Math.min(...c.map((x) => x[1])) - 0.3, Math.min(...c.map((x) => x[0])) - 0.3], [Math.max(...c.map((x) => x[1])) + 0.3, Math.max(...c.map((x) => x[0])) + 0.3]];
   }, [ev]);
   const budget = ev?.metrics.filter((m: any) => m.method.includes("budget")) ?? [];
+
   return (
-    <div className="space-y-3">
-      <PageHead title="Historical event hindcasts" sub="Daily hindcasts computed with the frozen pre-2013 susceptibility and models calibrated on 2007-2012. Neither event inventory was used in calibration. Each is a single-event hindcast: an event-level demonstration, not an estimate of general skill." />
-      <Status error={err} />
-      <div className="flex flex-wrap gap-2">{list.map((e) => <button key={e.id} onClick={() => setId(e.id)} className={`text-sm px-3 py-1 rounded border ${id === e.id ? "bg-accent text-white border-accent" : "bg-white border-line"}`}>{e.name}</button>)}</div>
-      {ev && (
-        <div className="grid lg:grid-cols-[1fr,440px] gap-4">
-          <div className="space-y-2">
-            <div className="bg-white border border-line rounded p-2 text-sm flex flex-wrap items-center gap-3">
-              <label>Layer <select className="field" value={v} onChange={(e) => setV(e.target.value)}>{Object.entries(VARS).map(([k, x]) => <option key={k} value={k}>{x.label}</option>)}</select></label>
-              <button className="btn" onClick={() => setPlay(!play)}>{play ? "Pause" : "Play"}</button>
-              <input type="range" min={0} max={dates.length - 1} value={day} onChange={(e) => setDay(+e.target.value)} className="w-64" />
-              <span className="font-mono">{dates[day]}</span>
-              <span className="text-muted">Three wettest days:</span>
-              {ev.wettest_days.map((w: string) => <button key={w} className="underline" onClick={() => setDay(dates.indexOf(w))}>{w}</button>)}
-            </div>
-            <div className="relative">
-              <MapView geo={geo ? { data: geo, color: VARS[v].color, opacity: 0.85, outline: true } : null} points={ev.landslides} fit={fitB} />
-              <div className="absolute bottom-8 right-2 bg-white/90 border border-line rounded p-2"><Legend title={VARS[v].label} items={[...VARS[v].legend, ["#111", "mapped landslide"]]} /></div>
-            </div>
-            <Disclaimer />
+    <Workspace
+      title="Historical events"
+      toolbar={<>
+        <Field label="Event"><Seg value={id} onChange={setId} options={list.map((e) => [e.id, e.name] as [string, string])} label="Event" /></Field>
+        <Field label="Layer"><select className="field" value={v} onChange={(e) => setV(e.target.value)}>{Object.entries(VARS).map(([k, x]) => <option key={k} value={k}>{x.label}</option>)}</select></Field>
+        <Field label={<>Day <span className="num text-ink">{dates[day] ?? ""}</span></>}>
+          <div className="flex items-center gap-2">
+            <button className="btn-quiet w-8 px-0" onClick={() => setPlay(!play)} aria-label={play ? "Pause" : "Play"}>{play ? <Pause size={14} weight="fill" /> : <Play size={14} weight="fill" />}</button>
+            <input type="range" min={0} max={Math.max(0, dates.length - 1)} value={day} onChange={(e) => { setPlay(false); setDay(+e.target.value); }} className="h-8 w-44 accent-[#173f6b] md:w-64" aria-label="Day of the season" />
           </div>
-          <div className="space-y-3">
-            <Card title={ev.name}>
-              <p className="text-sm">{ev.period[0]} to {ev.period[1]} · {ev.n_cells} IMD cells, {ev.n_landslide_cells} with mapped landslides · {ev.n_landslides.toLocaleString()} mapped landslides (inventory doi:{ev.inventory_doi}).</p>
-              <p className="text-xs text-muted mt-2">{ev.caveat}</p>
-            </Card>
-            <Card title="Event metrics at the 5 % alert budget">
-              <Table rows={budget.map((m: any) => ({ method: m.method.replace(", 5 % budget", ""), "AUC of alert days": m.AUC_alert_days, "alert days, landslide cells": m.mean_alert_days_ls, "alert days, other cells": m.mean_alert_days_nols }))} />
-              <p className="text-xs text-muted mt-2">AUC of per-cell alert-day counts separating cells with and without mapped landslides. These values describe one event each and are not combined into a general success rate.</p>
-            </Card>
-            <Card title="All operating points"><Table rows={ev.metrics.map((m: any) => ({ method: m.method, AUC: m.AUC_alert_days, "peak alerted, landslide cells": m.peak_alerted_ls, "peak alerted, other cells": m.peak_alerted_nols }))} /></Card>
-          </div>
-        </div>
-      )}
-    </div>
+        </Field>
+      </>}
+      map={<MapView geo={geo ? { data: geo, color: VARS[v].color, opacity: 0.88, outline: true } : null} points={ev?.landslides} fit={fitB} busy={!ev && !err}
+        legend={<>{VARS[v].legend}<div className="mt-2 flex items-center gap-2 text-xs"><span className="inline-block h-1.5 w-1.5 rounded-full bg-ink" />Mapped landslide</div></>} />}
+      panel={<>
+        <Status loading={!ev && !err} error={err} what="Loading the event hindcast" />
+        {ev && (<>
+          <Section>
+            <div className="label">{ev.period[0]} to {ev.period[1]}</div>
+            <div className="mt-1 text-xl font-semibold tracking-tight">{ev.name}</div>
+            <p className="mt-2 text-sm leading-relaxed text-muted"><span className="num text-ink">{ev.n_landslides.toLocaleString("en-US")}</span> mapped landslides in <span className="num text-ink">{ev.n_landslide_cells}</span> of <span className="num text-ink">{ev.n_cells}</span> rainfall cells.</p>
+            <div className="mt-3"><div className="label mb-1">Three wettest days</div>
+              <div className="flex flex-wrap gap-1.5">{ev.wettest_days.map((w: string) => <button key={w} className={`btn-quiet num h-7 text-xs ${dates[day] === w ? "border-accent text-accent" : ""}`} onClick={() => { setPlay(false); setDay(dates.indexOf(w)); }}>{w}</button>)}</div></div>
+          </Section>
+          <Section title="How well each method singled out affected cells" aside="5 % alert budget">
+            <table className="w-full text-xs">
+              <thead><tr className="text-left text-muted"><th className="pb-1 font-medium">Method</th><th className="pb-1 text-right font-medium">AUC</th><th className="pb-1 text-right font-medium">Affected</th><th className="pb-1 text-right font-medium">Other</th></tr></thead>
+              <tbody>{budget.map((m: any) => <tr key={m.method} className="border-t border-line"><td className="py-1">{m.method.replace(", 5 % budget", "")}</td><td className="num text-right">{fmt(m.AUC_alert_days, 2)}</td>
+                <td className="num text-right">{fmt(m.mean_alert_days_ls, 1)}</td><td className="num text-right">{fmt(m.mean_alert_days_nols, 1)}</td></tr>)}</tbody>
+            </table>
+            <p className="mt-2 text-xs leading-relaxed text-muted">Affected and Other: mean number of alert days in cells with and without mapped landslides. AUC measures how well the alert-day count separates the two; 0.5 is no separation.</p>
+          </Section>
+          <Section>
+            <p className="text-xs leading-relaxed text-muted">{ev.caveat} Inventory doi:{ev.inventory_doi}.</p>
+            <div className="mt-2"><Disclaimer /></div>
+          </Section>
+        </>)}
+      </>}
+    />
   );
 }

@@ -1,0 +1,17 @@
+{
+  "name": "slate-engine-verification",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "author": "Kishan Tiwari <kishantiwari@iitkgp.ac.in>",
+  "license": "MIT",
+  "description": "Conformance test, benchmark and 35-year retrospective for the SLATE browser engine (frontend/lib/engine.ts).",
+  "scripts": {
+    "build:engine": "node frontend/node_modules/typescript/bin/tsc -p verification/tsconfig.json",
+    "verify": "npm run build:engine && node verification/verify.mjs",
+    "ablation": "npm run build:engine && node verification/ablation.mjs",
+    "benchmark": "npm run build:engine && node verification/benchmark.mjs",
+    "retrospective": "npm run build:engine && node verification/retrospective.mjs",
+    "test": "npm run verify"
+  }
+}

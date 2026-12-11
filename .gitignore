@@ -19,3 +19,7 @@ scripts/
 docs/API.md
 docs/DATA_DICTIONARY.md
 frontend/tsconfig.tsbuildinfo
+verification/build/
+verification/results/retro_parts/
+
+verification/results/_*.log

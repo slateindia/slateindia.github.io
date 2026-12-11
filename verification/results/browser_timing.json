@@ -1,0 +1,97 @@
+[
+ {
+  "date": "2018-08-16",
+  "alerted": "637",
+  "ms_to_result": 875.8000000715256,
+  "wall_ms": 865,
+  "data": [
+   [
+    "index.txt?_rsc=ago95",
+    3573,
+    3273
+   ],
+   [
+    "page-e04bcfebccb6b85e.js",
+    16497,
+    16197
+   ]
+  ],
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ },
+ {
+  "date": "2013-06-17",
+  "alerted": "527",
+  "ms_to_result": 888.7999999523163,
+  "wall_ms": 864,
+  "data": [
+   [
+    "index.txt?_rsc=ago95",
+    3573,
+    3273
+   ],
+   [
+    "page-e04bcfebccb6b85e.js",
+    16497,
+    16197
+   ]
+  ],
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ },
+ {
+  "date": "2023-07-10",
+  "alerted": "537",
+  "ms_to_result": 888.5,
+  "wall_ms": 866,
+  "data": [
+   [
+    "index.txt?_rsc=ago95",
+    3573,
+    3273
+   ],
+   [
+    "page-e04bcfebccb6b85e.js",
+    16497,
+    16197
+   ]
+  ],
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ },
+ {
+  "date": "2019-08-09",
+  "alerted": "1,080",
+  "ms_to_result": 897.7999999523163,
+  "wall_ms": 871,
+  "data": [
+   [
+    "index.txt?_rsc=ago95",
+    3573,
+    3273
+   ],
+   [
+    "page-e04bcfebccb6b85e.js",
+    16497,
+    16197
+   ]
+  ],
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ },
+ {
+  "date": "2005-07-26",
+  "alerted": "580",
+  "ms_to_result": 879.6000000238419,
+  "wall_ms": 853,
+  "data": [
+   [
+    "index.txt?_rsc=ago95",
+    3573,
+    3273
+   ],
+   [
+    "page-e04bcfebccb6b85e.js",
+    16497,
+    16197
+   ]
+  ],
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ }
+]

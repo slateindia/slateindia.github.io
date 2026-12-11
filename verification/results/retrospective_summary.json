@@ -1,0 +1,1112 @@
+{
+ "days": 12784,
+ "cells": 4838,
+ "cell_days": 61848992,
+ "seconds": 1204.783,
+ "processes": 12,
+ "cpu": "AMD Ryzen 9 4900HS with Radeon Graphics         ",
+ "methods": {
+  "frequentist_ed": {
+   "share_of_cell_days": 0.24790083886896655,
+   "share_jjas": 0.5109684939583489,
+   "share_outside_jjas": 0.11596533414361268,
+   "share_of_alerts_in_jjas": 0.6884576645678239,
+   "annual_min": [
+    2002,
+    0.20714492006772864
+   ],
+   "annual_max": [
+    2020,
+    0.2850469981498926
+   ],
+   "calibration_years_share": 0.24633740446498698,
+   "outside_calibration_share": 0.2482258340162223,
+   "trend_per_decade": 0.003458163209447264,
+   "trend_p": 0.2804500753109232,
+   "cell_alert_days_per_year": {
+    "p05": 34.534285714285716,
+    "median": 84.64285714285714,
+    "p95": 172.37571428571428,
+    "max": 224.14285714285714
+   },
+   "peak_month": 7,
+   "peak_month_share": 0.6012036051001767,
+   "max_day": [
+    "1995-07-24",
+    0.8476643241008681
+   ]
+  },
+  "macumba": {
+   "share_of_cell_days": 0.1609576110795791,
+   "share_jjas": 0.34804194544942313,
+   "share_outside_jjas": 0.06712978540900899,
+   "share_of_alerts_in_jjas": 0.7222394105674438,
+   "annual_min": [
+    2002,
+    0.13321309043134547
+   ],
+   "annual_max": [
+    2020,
+    0.18146922022151593
+   ],
+   "calibration_years_share": 0.16021018984506913,
+   "outside_calibration_share": 0.16111320425433823,
+   "trend_per_decade": 0.0014414047089159054,
+   "trend_p": 0.6091749235356739,
+   "cell_alert_days_per_year": {
+    "p05": 19.824285714285715,
+    "median": 53.08571428571429,
+    "p95": 124.48714285714279,
+    "max": 173.4857142857143
+   },
+   "peak_month": 7,
+   "peak_month_share": 0.42476401300762207,
+   "max_day": [
+    "1995-07-19",
+    0.6965688300950806
+   ]
+  },
+  "sact": {
+   "share_of_cell_days": 0.25629596356234874,
+   "share_jjas": 0.5455574186790174,
+   "share_outside_jjas": 0.11122356359192644,
+   "share_of_alerts_in_jjas": 0.7109839753559993,
+   "annual_min": [
+    2002,
+    0.2140882397911511
+   ],
+   "annual_max": [
+    2020,
+    0.2959866900697348
+   ],
+   "calibration_years_share": 0.2554197622862472,
+   "outside_calibration_share": 0.25647932479730623,
+   "trend_per_decade": 0.0045051273494633275,
+   "trend_p": 0.13223365483275304,
+   "cell_alert_days_per_year": {
+    "p05": 36.28142857142857,
+    "median": 94.37142857142857,
+    "p95": 151.09,
+    "max": 207.42857142857142
+   },
+   "peak_month": 7,
+   "peak_month_share": 0.637533314409923,
+   "max_day": [
+    "1995-07-19",
+    0.8726746589499793
+   ]
+  },
+  "pi_gbm_operating": {
+   "share_of_cell_days": 0.15255212243394364,
+   "share_jjas": 0.37442219238212704,
+   "share_outside_jjas": 0.04127831474322913,
+   "share_of_alerts_in_jjas": 0.819793443590726,
+   "annual_min": [
+    2002,
+    0.11863047676216257
+   ],
+   "annual_max": [
+    2010,
+    0.1775645998856088
+   ],
+   "calibration_years_share": 0.1557199904652333,
+   "outside_calibration_share": 0.1518970668459836,
+   "trend_per_decade": 0.0014268303977843927,
+   "trend_p": 0.6292031763118552,
+   "cell_alert_days_per_year": {
+    "p05": 23.28142857142857,
+    "median": 50.9,
+    "p95": 104.64142857142855,
+    "max": 241.45714285714286
+   },
+   "peak_month": 8,
+   "peak_month_share": 0.47559508727946764,
+   "max_day": [
+    "2008-08-12",
+    0.7337742868954114
+   ]
+  },
+  "pi_gbm_budget": {
+   "share_of_cell_days": 0.02307662508064804,
+   "share_jjas": 0.058002755314339155,
+   "share_outside_jjas": 0.005560231364667177,
+   "share_of_alerts_in_jjas": 0.8395323646748398,
+   "annual_min": [
+    2002,
+    0.017123004524681885
+   ],
+   "annual_max": [
+    2010,
+    0.027667948376720822
+   ],
+   "calibration_years_share": 0.023104197941079995,
+   "outside_calibration_share": 0.023071105470261286,
+   "trend_per_decade": 0.0002865023619665796,
+   "trend_p": 0.6292031763118552,
+   "cell_alert_days_per_year": {
+    "p05": 1.7142857142857142,
+    "median": 6.914285714285715,
+    "p95": 20.914285714285715,
+    "max": 113.05714285714286
+   },
+   "peak_month": 8,
+   "peak_month_share": 0.08033101997816822,
+   "max_day": [
+    "2019-08-09",
+    0.2232327408019843
+   ]
+  },
+  "both": {
+   "share_of_cell_days": 0.02299510394607563,
+   "share_jjas": 0.05781614714888863,
+   "share_outside_jjas": 0.005531414202592952,
+   "share_of_alerts_in_jjas": 0.8397980908773864,
+   "annual_min": [
+    2002,
+    0.01704428978350615
+   ],
+   "annual_max": [
+    2010,
+    0.027578474066607392
+   ],
+   "calibration_years_share": 0.02302328610644848,
+   "outside_calibration_share": 0.022989451489685862,
+   "trend_per_decade": 0.0003013488292699118,
+   "trend_p": 0.6700765413856125,
+   "cell_alert_days_per_year": {
+    "p05": 1.6857142857142857,
+    "median": 6.914285714285715,
+    "p95": 20.88999999999999,
+    "max": 113.05714285714286
+   },
+   "peak_month": 8,
+   "peak_month_share": 0.08015385113626189,
+   "max_day": [
+    "2019-08-09",
+    0.2232327408019843
+   ]
+  }
+ },
+ "cells_in_event_share": 0.30251377419376535,
+ "tiers": {
+  "budget_alerts_with_threshold_exceeded": 0.996467371884428,
+  "threshold_exceedances_with_budget_alert": 0.09275928250581758,
+  "reduction_of_alerted_cell_days_by_second_tier": 0.9072407174941824
+ },
+ "rainfall": {
+  "annual_mm": {
+   "1991": 1124.199951171875,
+   "1992": 1080.5999755859375,
+   "1993": 1181.0,
+   "1994": 1245.5999755859375,
+   "1995": 1206.4000244140625,
+   "1996": 1170.699951171875,
+   "1997": 1156.5999755859375,
+   "1998": 1194.699951171875,
+   "1999": 1081.4000244140625,
+   "2000": 997.4000244140625,
+   "2001": 1058.4000244140625,
+   "2002": 926.0999755859375,
+   "2003": 1157.300048828125,
+   "2004": 1040.5999755859375,
+   "2005": 1206.0999755859375,
+   "2006": 1144.0999755859375,
+   "2007": 1161.0,
+   "2008": 1146.800048828125,
+   "2009": 990.7000122070312,
+   "2010": 1231.800048828125,
+   "2011": 1138.5,
+   "2012": 1060.5999755859375,
+   "2013": 1228.199951171875,
+   "2014": 1025.4000244140625,
+   "2015": 1069.0999755859375,
+   "2016": 1090.800048828125,
+   "2017": 1120.9000244140625,
+   "2018": 1000.9000244140625,
+   "2019": 1259.800048828125,
+   "2020": 1264.0,
+   "2021": 1218.5999755859375,
+   "2022": 1249.5999755859375,
+   "2023": 1071.0999755859375,
+   "2024": 1206.0,
+   "2025": 1261.300048828125
+  },
+  "jjas_mm": {
+   "1991": 830.9000244140625,
+   "1992": 820.0999755859375,
+   "1993": 867.5,
+   "1994": 941.2000122070312,
+   "1995": 883.0999755859375,
+   "1996": 851.2000122070312,
+   "1997": 843.2000122070312,
+   "1998": 872.0999755859375,
+   "1999": 802.2000122070312,
+   "2000": 777.2999877929688,
+   "2001": 796.7000122070312,
+   "2002": 689.4000244140625,
+   "2003": 889.0,
+   "2004": 757.2000122070312,
+   "2005": 863.2999877929688,
+   "2006": 880.0,
+   "2007": 927.9000244140625,
+   "2008": 888.7000122070312,
+   "2009": 717.2999877929688,
+   "2010": 913.5,
+   "2011": 917.7000122070312,
+   "2012": 827.4000244140625,
+   "2013": 923.0,
+   "2014": 762.2000122070312,
+   "2015": 759.7999877929688,
+   "2016": 853.7000122070312,
+   "2017": 839.9000244140625,
+   "2018": 794.0999755859375,
+   "2019": 953.7000122070312,
+   "2020": 946.2999877929688,
+   "2021": 861.5999755859375,
+   "2022": 914.7000122070312,
+   "2023": 803.2000122070312,
+   "2024": 935.5,
+   "2025": 918.4000244140625
+  },
+  "spearman_with_annual_rainfall": {
+   "frequentist_ed": 0.8949579831932774,
+   "macumba": 0.9341736694677871,
+   "sact": 0.9064425770308123,
+   "pi_gbm_operating": 0.86218487394958,
+   "pi_gbm_budget": 0.923529411764706,
+   "both": 0.9229691876750701
+  },
+  "spearman_with_jjas_rainfall": {
+   "frequentist_ed": 0.7677871148459383,
+   "macumba": 0.8067226890756304,
+   "sact": 0.7977591036414566,
+   "pi_gbm_operating": 0.8224089635854342,
+   "pi_gbm_budget": 0.8288515406162467,
+   "both": 0.8252100840336134
+  },
+  "driest_years": {
+   "2002": 926.0,
+   "2009": 991.0,
+   "2000": 997.0,
+   "2018": 1001.0,
+   "2014": 1025.0
+  },
+  "wettest_years": {
+   "2020": 1264.0,
+   "2025": 1261.0,
+   "2019": 1260.0,
+   "2022": 1250.0,
+   "1994": 1246.0
+  }
+ },
+ "event_lengths": {
+  "G2": {
+   "longest_event_days": 199,
+   "cells_with_event_over_90_days": 601,
+   "share_of_days_with_an_event_over_90_days": 0.2155819774718398,
+   "median_of_daily_longest_event": 28.0
+  },
+  "G1": {
+   "longest_event_days": 152,
+   "cells_with_event_over_90_days": 142,
+   "share_of_days_with_an_event_over_90_days": 0.05428660826032541,
+   "median_of_daily_longest_event": 13.0
+  }
+ },
+ "states": [
+  {
+   "state": "Sikkim",
+   "frequentist_ed": 212.83,
+   "macumba": 160.84,
+   "sact": 167.19,
+   "pi_gbm_operating": 160.25,
+   "pi_gbm_budget": 47.17,
+   "both": 47.16,
+   "cells": 14
+  },
+  {
+   "state": "Nagaland",
+   "frequentist_ed": 175.96,
+   "macumba": 121.48,
+   "sact": 132.34,
+   "pi_gbm_operating": 111.35,
+   "pi_gbm_budget": 28.4,
+   "both": 28.23,
+   "cells": 23
+  },
+  {
+   "state": "Goa",
+   "frequentist_ed": 137.97,
+   "macumba": 117.18,
+   "sact": 121.95,
+   "pi_gbm_operating": 77.61,
+   "pi_gbm_budget": 22.68,
+   "both": 22.68,
+   "cells": 8
+  },
+  {
+   "state": "Uttarakhand",
+   "frequentist_ed": 123.8,
+   "macumba": 82.32,
+   "sact": 89.37,
+   "pi_gbm_operating": 98.97,
+   "pi_gbm_budget": 21.53,
+   "both": 21.43,
+   "cells": 84
+  },
+  {
+   "state": "Manipur",
+   "frequentist_ed": 152.57,
+   "macumba": 98.82,
+   "sact": 117.58,
+   "pi_gbm_operating": 95.59,
+   "pi_gbm_budget": 19.31,
+   "both": 19.15,
+   "cells": 33
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "frequentist_ed": 168.7,
+   "macumba": 120.84,
+   "sact": 132.85,
+   "pi_gbm_operating": 107.68,
+   "pi_gbm_budget": 17.49,
+   "both": 17.41,
+   "cells": 141
+  },
+  {
+   "state": "Himachal Pradesh",
+   "frequentist_ed": 112.33,
+   "macumba": 66.87,
+   "sact": 68.97,
+   "pi_gbm_operating": 97.68,
+   "pi_gbm_budget": 15.4,
+   "both": 15.04,
+   "cells": 86
+  },
+  {
+   "state": "Meghalaya",
+   "frequentist_ed": 178.4,
+   "macumba": 131.27,
+   "sact": 158.55,
+   "pi_gbm_operating": 79.09,
+   "pi_gbm_budget": 15.32,
+   "both": 15.32,
+   "cells": 32
+  },
+  {
+   "state": "Kerala",
+   "frequentist_ed": 167.72,
+   "macumba": 122.78,
+   "sact": 150.14,
+   "pi_gbm_operating": 76.06,
+   "pi_gbm_budget": 15.26,
+   "both": 15.26,
+   "cells": 61
+  },
+  {
+   "state": "Dadra and Nagar Haveli and Daman and Diu",
+   "frequentist_ed": 97.04,
+   "macumba": 76.27,
+   "sact": 98.6,
+   "pi_gbm_operating": 44.49,
+   "pi_gbm_budget": 13.63,
+   "both": 13.63,
+   "cells": 2
+  },
+  {
+   "state": "Assam",
+   "frequentist_ed": 164.54,
+   "macumba": 113.91,
+   "sact": 157.43,
+   "pi_gbm_operating": 81.17,
+   "pi_gbm_budget": 13.22,
+   "both": 13.22,
+   "cells": 118
+  },
+  {
+   "state": "Mizoram",
+   "frequentist_ed": 151.07,
+   "macumba": 112.62,
+   "sact": 125.4,
+   "pi_gbm_operating": 72.96,
+   "pi_gbm_budget": 12.48,
+   "both": 12.48,
+   "cells": 30
+  },
+  {
+   "state": "Jammu & Kashmir",
+   "frequentist_ed": 117.29,
+   "macumba": 68.89,
+   "sact": 86.54,
+   "pi_gbm_operating": 85.13,
+   "pi_gbm_budget": 12.27,
+   "both": 11.74,
+   "cells": 93
+  },
+  {
+   "state": "West Bengal",
+   "frequentist_ed": 133.59,
+   "macumba": 89.4,
+   "sact": 146.78,
+   "pi_gbm_operating": 62.61,
+   "pi_gbm_budget": 11.54,
+   "both": 11.54,
+   "cells": 132
+  },
+  {
+   "state": "Tripura",
+   "frequentist_ed": 168.92,
+   "macumba": 120.32,
+   "sact": 160.04,
+   "pi_gbm_operating": 69.99,
+   "pi_gbm_budget": 11.39,
+   "both": 11.39,
+   "cells": 21
+  },
+  {
+   "state": "Bihar",
+   "frequentist_ed": 94.57,
+   "macumba": 60.91,
+   "sact": 110.88,
+   "pi_gbm_operating": 58.5,
+   "pi_gbm_budget": 9.47,
+   "both": 9.47,
+   "cells": 142
+  },
+  {
+   "state": "Odisha",
+   "frequentist_ed": 118.92,
+   "macumba": 77.7,
+   "sact": 115.66,
+   "pi_gbm_operating": 64.0,
+   "pi_gbm_budget": 9.35,
+   "both": 9.35,
+   "cells": 213
+  },
+  {
+   "state": "Jharkhand",
+   "frequentist_ed": 109.98,
+   "macumba": 72.41,
+   "sact": 117.2,
+   "pi_gbm_operating": 67.66,
+   "pi_gbm_budget": 9.03,
+   "both": 9.03,
+   "cells": 116
+  },
+  {
+   "state": "Chhattisgarh",
+   "frequentist_ed": 104.24,
+   "macumba": 70.71,
+   "sact": 110.77,
+   "pi_gbm_operating": 59.84,
+   "pi_gbm_budget": 8.92,
+   "both": 8.92,
+   "cells": 191
+  },
+  {
+   "state": "Uttar Pradesh",
+   "frequentist_ed": 70.72,
+   "macumba": 44.1,
+   "sact": 86.39,
+   "pi_gbm_operating": 53.09,
+   "pi_gbm_budget": 7.87,
+   "both": 7.86,
+   "cells": 362
+  },
+  {
+   "state": "Maharashtra",
+   "frequentist_ed": 84.68,
+   "macumba": 56.62,
+   "sact": 96.52,
+   "pi_gbm_operating": 41.65,
+   "pi_gbm_budget": 7.56,
+   "both": 7.56,
+   "cells": 429
+  },
+  {
+   "state": "Madhya Pradesh",
+   "frequentist_ed": 79.91,
+   "macumba": 53.68,
+   "sact": 91.25,
+   "pi_gbm_operating": 46.35,
+   "pi_gbm_budget": 7.18,
+   "both": 7.18,
+   "cells": 438
+  },
+  {
+   "state": "Delhi",
+   "frequentist_ed": 59.37,
+   "macumba": 34.26,
+   "sact": 73.66,
+   "pi_gbm_operating": 60.84,
+   "pi_gbm_budget": 6.93,
+   "both": 6.9,
+   "cells": 3
+  },
+  {
+   "state": "Telangana",
+   "frequentist_ed": 88.76,
+   "macumba": 54.87,
+   "sact": 104.56,
+   "pi_gbm_operating": 52.9,
+   "pi_gbm_budget": 6.79,
+   "both": 6.79,
+   "cells": 153
+  },
+  {
+   "state": "Gujarat",
+   "frequentist_ed": 50.3,
+   "macumba": 33.58,
+   "sact": 58.46,
+   "pi_gbm_operating": 43.06,
+   "pi_gbm_budget": 6.65,
+   "both": 6.65,
+   "cells": 278
+  },
+  {
+   "state": "Karnataka",
+   "frequentist_ed": 90.74,
+   "macumba": 56.47,
+   "sact": 109.47,
+   "pi_gbm_operating": 40.75,
+   "pi_gbm_budget": 6.3,
+   "both": 6.3,
+   "cells": 259
+  },
+  {
+   "state": "Andhra Pradesh",
+   "frequentist_ed": 89.58,
+   "macumba": 53.29,
+   "sact": 97.94,
+   "pi_gbm_operating": 45.68,
+   "pi_gbm_budget": 6.06,
+   "both": 6.06,
+   "cells": 220
+  },
+  {
+   "state": "Tamil Nadu",
+   "frequentist_ed": 89.59,
+   "macumba": 53.3,
+   "sact": 99.66,
+   "pi_gbm_operating": 36.97,
+   "pi_gbm_budget": 5.95,
+   "both": 5.95,
+   "cells": 176
+  },
+  {
+   "state": "Ladakh",
+   "frequentist_ed": 66.83,
+   "macumba": 37.9,
+   "sact": 43.06,
+   "pi_gbm_operating": 57.27,
+   "pi_gbm_budget": 5.19,
+   "both": 5.12,
+   "cells": 288
+  },
+  {
+   "state": "Haryana",
+   "frequentist_ed": 54.19,
+   "macumba": 31.06,
+   "sact": 70.3,
+   "pi_gbm_operating": 40.84,
+   "pi_gbm_budget": 4.29,
+   "both": 4.27,
+   "cells": 65
+  },
+  {
+   "state": "Punjab",
+   "frequentist_ed": 61.58,
+   "macumba": 34.96,
+   "sact": 80.85,
+   "pi_gbm_operating": 34.75,
+   "pi_gbm_budget": 4.11,
+   "both": 4.11,
+   "cells": 80
+  },
+  {
+   "state": "Rajasthan",
+   "frequentist_ed": 44.45,
+   "macumba": 26.52,
+   "sact": 55.91,
+   "pi_gbm_operating": 43.89,
+   "pi_gbm_budget": 3.99,
+   "both": 3.98,
+   "cells": 512
+  }
+ ],
+ "annual": [
+  {
+   "year": 1991,
+   "cells_in_event": 0.29032,
+   "frequentist_ed": 0.2383,
+   "macumba": 0.15679,
+   "sact": 0.24365,
+   "pi_gbm_operating": 0.14902,
+   "pi_gbm_budget": 0.02337,
+   "both": 0.0233
+  },
+  {
+   "year": 1992,
+   "cells_in_event": 0.28303,
+   "frequentist_ed": 0.2349,
+   "macumba": 0.1538,
+   "sact": 0.23823,
+   "pi_gbm_operating": 0.15156,
+   "pi_gbm_budget": 0.02339,
+   "both": 0.0233
+  },
+  {
+   "year": 1993,
+   "cells_in_event": 0.30524,
+   "frequentist_ed": 0.2537,
+   "macumba": 0.16745,
+   "sact": 0.26251,
+   "pi_gbm_operating": 0.15736,
+   "pi_gbm_budget": 0.0241,
+   "both": 0.02404
+  },
+  {
+   "year": 1994,
+   "cells_in_event": 0.31956,
+   "frequentist_ed": 0.2636,
+   "macumba": 0.17475,
+   "sact": 0.26769,
+   "pi_gbm_operating": 0.1723,
+   "pi_gbm_budget": 0.02548,
+   "both": 0.02534
+  },
+  {
+   "year": 1995,
+   "cells_in_event": 0.30843,
+   "frequentist_ed": 0.2537,
+   "macumba": 0.16863,
+   "sact": 0.26038,
+   "pi_gbm_operating": 0.16664,
+   "pi_gbm_budget": 0.02623,
+   "both": 0.02606
+  },
+  {
+   "year": 1996,
+   "cells_in_event": 0.30383,
+   "frequentist_ed": 0.25413,
+   "macumba": 0.16791,
+   "sact": 0.25925,
+   "pi_gbm_operating": 0.16719,
+   "pi_gbm_budget": 0.02602,
+   "both": 0.02589
+  },
+  {
+   "year": 1997,
+   "cells_in_event": 0.33832,
+   "frequentist_ed": 0.26683,
+   "macumba": 0.16656,
+   "sact": 0.27554,
+   "pi_gbm_operating": 0.14459,
+   "pi_gbm_budget": 0.02044,
+   "both": 0.02033
+  },
+  {
+   "year": 1998,
+   "cells_in_event": 0.31752,
+   "frequentist_ed": 0.26045,
+   "macumba": 0.17063,
+   "sact": 0.27031,
+   "pi_gbm_operating": 0.16004,
+   "pi_gbm_budget": 0.02453,
+   "both": 0.02445
+  },
+  {
+   "year": 1999,
+   "cells_in_event": 0.28464,
+   "frequentist_ed": 0.23558,
+   "macumba": 0.15541,
+   "sact": 0.24559,
+   "pi_gbm_operating": 0.14785,
+   "pi_gbm_budget": 0.02276,
+   "both": 0.02271
+  },
+  {
+   "year": 2000,
+   "cells_in_event": 0.2841,
+   "frequentist_ed": 0.22992,
+   "macumba": 0.14703,
+   "sact": 0.2338,
+   "pi_gbm_operating": 0.13479,
+   "pi_gbm_budget": 0.0192,
+   "both": 0.01915
+  },
+  {
+   "year": 2001,
+   "cells_in_event": 0.29643,
+   "frequentist_ed": 0.23911,
+   "macumba": 0.15608,
+   "sact": 0.2467,
+   "pi_gbm_operating": 0.14502,
+   "pi_gbm_budget": 0.02021,
+   "both": 0.02015
+  },
+  {
+   "year": 2002,
+   "cells_in_event": 0.26089,
+   "frequentist_ed": 0.20714,
+   "macumba": 0.13321,
+   "sact": 0.21409,
+   "pi_gbm_operating": 0.11863,
+   "pi_gbm_budget": 0.01712,
+   "both": 0.01704
+  },
+  {
+   "year": 2003,
+   "cells_in_event": 0.30664,
+   "frequentist_ed": 0.25367,
+   "macumba": 0.16616,
+   "sact": 0.25935,
+   "pi_gbm_operating": 0.16466,
+   "pi_gbm_budget": 0.02347,
+   "both": 0.02341
+  },
+  {
+   "year": 2004,
+   "cells_in_event": 0.28311,
+   "frequentist_ed": 0.23094,
+   "macumba": 0.14932,
+   "sact": 0.24083,
+   "pi_gbm_operating": 0.13241,
+   "pi_gbm_budget": 0.01986,
+   "both": 0.01982
+  },
+  {
+   "year": 2005,
+   "cells_in_event": 0.3076,
+   "frequentist_ed": 0.2493,
+   "macumba": 0.16338,
+   "sact": 0.26005,
+   "pi_gbm_operating": 0.15171,
+   "pi_gbm_budget": 0.02438,
+   "both": 0.0243
+  },
+  {
+   "year": 2006,
+   "cells_in_event": 0.29466,
+   "frequentist_ed": 0.23789,
+   "macumba": 0.15377,
+   "sact": 0.24732,
+   "pi_gbm_operating": 0.14516,
+   "pi_gbm_budget": 0.0237,
+   "both": 0.02361
+  },
+  {
+   "year": 2007,
+   "cells_in_event": 0.29196,
+   "frequentist_ed": 0.23868,
+   "macumba": 0.15569,
+   "sact": 0.24903,
+   "pi_gbm_operating": 0.14736,
+   "pi_gbm_budget": 0.0231,
+   "both": 0.02305
+  },
+  {
+   "year": 2008,
+   "cells_in_event": 0.31347,
+   "frequentist_ed": 0.25558,
+   "macumba": 0.16769,
+   "sact": 0.26361,
+   "pi_gbm_operating": 0.15634,
+   "pi_gbm_budget": 0.02277,
+   "both": 0.0227
+  },
+  {
+   "year": 2009,
+   "cells_in_event": 0.27208,
+   "frequentist_ed": 0.21832,
+   "macumba": 0.1389,
+   "sact": 0.22691,
+   "pi_gbm_operating": 0.1284,
+   "pi_gbm_budget": 0.01835,
+   "both": 0.0182
+  },
+  {
+   "year": 2010,
+   "cells_in_event": 0.32161,
+   "frequentist_ed": 0.27145,
+   "macumba": 0.17827,
+   "sact": 0.28253,
+   "pi_gbm_operating": 0.17756,
+   "pi_gbm_budget": 0.02767,
+   "both": 0.02758
+  },
+  {
+   "year": 2011,
+   "cells_in_event": 0.31255,
+   "frequentist_ed": 0.25701,
+   "macumba": 0.16662,
+   "sact": 0.26445,
+   "pi_gbm_operating": 0.17024,
+   "pi_gbm_budget": 0.02446,
+   "both": 0.02441
+  },
+  {
+   "year": 2012,
+   "cells_in_event": 0.28828,
+   "frequentist_ed": 0.23698,
+   "macumba": 0.15409,
+   "sact": 0.24598,
+   "pi_gbm_operating": 0.15442,
+   "pi_gbm_budget": 0.02228,
+   "both": 0.0222
+  },
+  {
+   "year": 2013,
+   "cells_in_event": 0.31402,
+   "frequentist_ed": 0.26322,
+   "macumba": 0.17279,
+   "sact": 0.272,
+   "pi_gbm_operating": 0.17054,
+   "pi_gbm_budget": 0.02591,
+   "both": 0.02584
+  },
+  {
+   "year": 2014,
+   "cells_in_event": 0.28322,
+   "frequentist_ed": 0.22582,
+   "macumba": 0.14266,
+   "sact": 0.23555,
+   "pi_gbm_operating": 0.12957,
+   "pi_gbm_budget": 0.01861,
+   "both": 0.01851
+  },
+  {
+   "year": 2015,
+   "cells_in_event": 0.29622,
+   "frequentist_ed": 0.2392,
+   "macumba": 0.1512,
+   "sact": 0.2486,
+   "pi_gbm_operating": 0.1325,
+   "pi_gbm_budget": 0.02042,
+   "both": 0.02032
+  },
+  {
+   "year": 2016,
+   "cells_in_event": 0.28464,
+   "frequentist_ed": 0.23552,
+   "macumba": 0.15397,
+   "sact": 0.24286,
+   "pi_gbm_operating": 0.14921,
+   "pi_gbm_budget": 0.02224,
+   "both": 0.02219
+  },
+  {
+   "year": 2017,
+   "cells_in_event": 0.29877,
+   "frequentist_ed": 0.24745,
+   "macumba": 0.16004,
+   "sact": 0.25745,
+   "pi_gbm_operating": 0.14913,
+   "pi_gbm_budget": 0.02218,
+   "both": 0.0221
+  },
+  {
+   "year": 2018,
+   "cells_in_event": 0.2701,
+   "frequentist_ed": 0.22144,
+   "macumba": 0.14261,
+   "sact": 0.22682,
+   "pi_gbm_operating": 0.13228,
+   "pi_gbm_budget": 0.01985,
+   "both": 0.01977
+  },
+  {
+   "year": 2019,
+   "cells_in_event": 0.3263,
+   "frequentist_ed": 0.26662,
+   "macumba": 0.17215,
+   "sact": 0.27529,
+   "pi_gbm_operating": 0.17014,
+   "pi_gbm_budget": 0.02673,
+   "both": 0.02663
+  },
+  {
+   "year": 2020,
+   "cells_in_event": 0.34429,
+   "frequentist_ed": 0.28505,
+   "macumba": 0.18147,
+   "sact": 0.29599,
+   "pi_gbm_operating": 0.16535,
+   "pi_gbm_budget": 0.02483,
+   "both": 0.02477
+  },
+  {
+   "year": 2021,
+   "cells_in_event": 0.33475,
+   "frequentist_ed": 0.2748,
+   "macumba": 0.17609,
+   "sact": 0.28683,
+   "pi_gbm_operating": 0.16642,
+   "pi_gbm_budget": 0.02495,
+   "both": 0.02489
+  },
+  {
+   "year": 2022,
+   "cells_in_event": 0.3171,
+   "frequentist_ed": 0.26574,
+   "macumba": 0.17385,
+   "sact": 0.27292,
+   "pi_gbm_operating": 0.16774,
+   "pi_gbm_budget": 0.027,
+   "both": 0.02692
+  },
+  {
+   "year": 2023,
+   "cells_in_event": 0.29624,
+   "frequentist_ed": 0.23814,
+   "macumba": 0.15218,
+   "sact": 0.24826,
+   "pi_gbm_operating": 0.13134,
+   "pi_gbm_budget": 0.0197,
+   "both": 0.01962
+  },
+  {
+   "year": 2024,
+   "cells_in_event": 0.30916,
+   "frequentist_ed": 0.25193,
+   "macumba": 0.16324,
+   "sact": 0.26412,
+   "pi_gbm_operating": 0.15783,
+   "pi_gbm_budget": 0.02514,
+   "both": 0.02505
+  },
+  {
+   "year": 2025,
+   "cells_in_event": 0.32897,
+   "frequentist_ed": 0.27446,
+   "macumba": 0.17915,
+   "sact": 0.28595,
+   "pi_gbm_operating": 0.17403,
+   "pi_gbm_budget": 0.02722,
+   "both": 0.02717
+  }
+ ],
+ "monthly": [
+  {
+   "month": 1,
+   "cells_in_event": 0.08997,
+   "frequentist_ed": 0.06029,
+   "macumba": 0.03265,
+   "sact": 0.05155,
+   "pi_gbm_operating": 0.0126,
+   "pi_gbm_budget": 0.00129,
+   "both": 0.00126
+  },
+  {
+   "month": 2,
+   "cells_in_event": 0.11582,
+   "frequentist_ed": 0.08087,
+   "macumba": 0.04489,
+   "sact": 0.06764,
+   "pi_gbm_operating": 0.01757,
+   "pi_gbm_budget": 0.00246,
+   "both": 0.00241
+  },
+  {
+   "month": 3,
+   "cells_in_event": 0.1376,
+   "frequentist_ed": 0.09649,
+   "macumba": 0.05466,
+   "sact": 0.08304,
+   "pi_gbm_operating": 0.02067,
+   "pi_gbm_budget": 0.00323,
+   "both": 0.00318
+  },
+  {
+   "month": 4,
+   "cells_in_event": 0.19674,
+   "frequentist_ed": 0.14168,
+   "macumba": 0.0819,
+   "sact": 0.12943,
+   "pi_gbm_operating": 0.0267,
+   "pi_gbm_budget": 0.00344,
+   "both": 0.00341
+  },
+  {
+   "month": 5,
+   "cells_in_event": 0.27937,
+   "frequentist_ed": 0.20709,
+   "macumba": 0.12125,
+   "sact": 0.20772,
+   "pi_gbm_operating": 0.05545,
+   "pi_gbm_budget": 0.00751,
+   "both": 0.0075
+  },
+  {
+   "month": 6,
+   "cells_in_event": 0.49022,
+   "frequentist_ed": 0.40123,
+   "macumba": 0.26683,
+   "sact": 0.42677,
+   "pi_gbm_operating": 0.23856,
+   "pi_gbm_budget": 0.03247,
+   "both": 0.03234
+  },
+  {
+   "month": 7,
+   "cells_in_event": 0.67879,
+   "frequentist_ed": 0.6012,
+   "macumba": 0.42476,
+   "sact": 0.63753,
+   "pi_gbm_operating": 0.40233,
+   "pi_gbm_budget": 0.06306,
+   "both": 0.06284
+  },
+  {
+   "month": 8,
+   "cells_in_event": 0.65958,
+   "frequentist_ed": 0.58019,
+   "macumba": 0.39971,
+   "sact": 0.62219,
+   "pi_gbm_operating": 0.4756,
+   "pi_gbm_budget": 0.08033,
+   "both": 0.08015
+  },
+  {
+   "month": 9,
+   "cells_in_event": 0.53175,
+   "frequentist_ed": 0.45594,
+   "macumba": 0.29658,
+   "sact": 0.49012,
+   "pi_gbm_operating": 0.3769,
+   "pi_gbm_budget": 0.05524,
+   "both": 0.05503
+  },
+  {
+   "month": 10,
+   "cells_in_event": 0.26609,
+   "frequentist_ed": 0.21438,
+   "macumba": 0.12933,
+   "sact": 0.22745,
+   "pi_gbm_operating": 0.14966,
+   "pi_gbm_budget": 0.01885,
+   "both": 0.0188
+  },
+  {
+   "month": 11,
+   "cells_in_event": 0.10787,
+   "frequentist_ed": 0.07987,
+   "macumba": 0.0462,
+   "sact": 0.07916,
+   "pi_gbm_operating": 0.03472,
+   "pi_gbm_budget": 0.00563,
+   "both": 0.00563
+  },
+  {
+   "month": 12,
+   "cells_in_event": 0.06359,
+   "frequentist_ed": 0.04361,
+   "macumba": 0.02399,
+   "sact": 0.0395,
+   "pi_gbm_operating": 0.01009,
+   "pi_gbm_budget": 0.00173,
+   "both": 0.00172
+  }
+ ]
+}
