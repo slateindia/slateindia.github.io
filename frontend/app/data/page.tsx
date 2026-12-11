@@ -41,7 +41,7 @@ export default function Data() {
       {d && !d.available && <Card><p className="text-sm">The data deposit is not installed on this server.</p></Card>}
       {d?.available && (
         <div className="space-y-4">
-          {d.zenodo && <p className="text-sm">The full deposit, with the code and the large cell-day tables, is archived at <a className="link" href={d.zenodo}>{d.zenodo.replace("https://", "")}</a>. The data are under the Creative Commons Attribution 4.0 licence (CC BY 4.0): reuse them freely and cite this DOI for the data; cite the software DOI on the About page for the application.</p>}
+          {d.zenodo && <p className="text-sm">The full deposit, with the code and the large cell-day tables, is archived at <a className="link" href={d.zenodo}>{d.zenodo.replace("https://", "")}</a>. The data are under the Creative Commons Attribution 4.0 licence (CC BY 4.0): reuse them freely and cite this DOI for the data; cite the software DOI on the About page for the application. The input datasets listed on the About page (rainfall, elevation, soil, land cover, population, faults, earthquakes, geology and the landslide inventories) remain under their own licences; cite them as their providers ask.</p>}
           <Card title="Files">
             {Object.entries(groups).map(([g, files]) => (
               <div key={g} className="mb-3 last:mb-0">

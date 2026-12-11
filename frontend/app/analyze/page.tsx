@@ -40,6 +40,7 @@ export default function Analyze() {
   const [err, setErr] = useState<string | null>(null);
   const [place, setPlace] = useState("");
   const [reveal, setReveal] = useState(false);
+  const [dateChosen, setDateChosen] = useState(false);   // false while the date is still the example's
 
   const run = (next: Q = q, push = true, reveal = push) => {
     setQ(next);
@@ -53,12 +54,15 @@ export default function Analyze() {
     if (!busy) setReveal(false);
   }, [busy]);
   useEffect(() => {
-    run(fromUrl(readQuery()), false, false);   // a deep link (/analyze/?lat=..&lon=..&date=..) or the default example
+    const first = fromUrl(readQuery());
+    setDateChosen(first.date !== DEFAULT.date);
+    run(first, false, false);   // a deep link (/analyze/?lat=..&lon=..&date=..) or the default example
     const back = () => { setPlace(""); run(fromUrl(readQuery()), false, false); };
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, []);
   const set = (k: keyof Q, v: string) => {
+    if (/^\s*-?\d+,\d+\s*$/.test(v)) v = v.replace(",", ".");   // decimal comma, e.g. "31,10"
     const pair = v.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/);   // a pasted "lat, lon" pair fills both fields
     setQ(pair && (k === "lat" || k === "lon") ? { ...q, lat: pair[1], lon: pair[2] } : { ...q, [k]: v });
   };
@@ -84,17 +88,22 @@ export default function Analyze() {
             {PLACES.map(([n]) => <option key={n} value={n}>{n}</option>)}
           </select>
         </Field>
-        <DatePick value={q.date} onChange={(d) => run({ ...q, date: d })} onEvent={(k) => { setPlace(""); run({ ...q, date: k.date, lat: k.lat.toFixed(2), lon: k.lon.toFixed(2) }); }} />
+        <DatePick value={q.date} onChange={(d) => { setDateChosen(true); run({ ...q, date: d }); }} onEvent={(k) => { setPlace(""); setDateChosen(true); run({ ...q, date: k.date, lat: k.lat.toFixed(2), lon: k.lon.toFixed(2) }); }} />
         <span className="hidden self-center text-xs text-faint xl:inline">or click the map</span>
       </>}
       map={<MapView marker={done ? [+done.lat, +done.lon] : null} cell={r?.available ? r.location.rainfall_cell_centre : null} busy={busy} onClick={(a, b) => { setPlace(""); run({ ...q, lat: a.toFixed(3), lon: b.toFixed(3) }); }} />}
       panel={<>
-        <Status loading={busy} error={err} what="Reconstructing the rainfall event and scoring the models" />
+        <Status loading={busy} error={err} what="Reconstructing the rainfall event and scoring the models (usually a few seconds)" />
+        {busy && <div className="space-y-2.5 px-4 pb-4" aria-hidden>{/* outline of the report while it is computed */}
+          <div className="h-3 w-40 rounded bg-paper" /><div className="h-5 w-full rounded bg-paper" />
+          <div className="grid grid-cols-3 gap-2"><div className="h-11 rounded-md bg-paper" /><div className="h-11 rounded-md bg-paper" /><div className="h-11 rounded-md bg-paper" /></div>
+          <div className="h-24 rounded bg-paper" /></div>}
         {!busy && linkNote && <p className="mx-4 mt-3 rounded-md bg-paper px-3 py-2 text-xs text-muted">{linkNote}</p>}
         {!busy && r && !r.available && <Empty>No data at this point. SLATE covers mainland India: choose a point inside India (zoom in to place it), or choose a place from the list.</Empty>}
         {!busy && r?.available && (<>
           <Section>
             <div className="label">{near ? `Near ${near}` : r.location.state || "India"} · {r.date}</div>
+            {!dateChosen && r.date === DEFAULT.date && <p className="mt-1 text-xs text-muted">This is the example's date. Choose another day in the date field.</p>}
             <p className="mt-1 text-[15px] font-medium leading-snug">{r.two_tier.label}</p>
             <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
               {[["Rain threshold", r.two_tier.tier1], ["Nowcast above cut", r.two_tier.tier2], ["High susceptibility", r.two_tier.high_susceptibility]].map(([l, v]: any) => (
