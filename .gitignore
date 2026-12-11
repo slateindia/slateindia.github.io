@@ -23,3 +23,4 @@ verification/build/
 verification/results/retro_parts/
 
 verification/results/_*.log
+qa/

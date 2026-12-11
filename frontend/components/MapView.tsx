@@ -35,6 +35,8 @@ export default function MapView({ image, geo, points, marker, cell, selected, on
   const [base, setBase] = useState(true);
   const [showStates, setShowStates] = useState(true);
   const [menu, setMenu] = useState(false);
+  const [showLegend, setShowLegend] = useState(true);
+  useEffect(() => { if (window.innerWidth < 640) setShowLegend(false); }, []);   // folded on phones, where it would cover the map
   const click = useRef(onClick);
   click.current = onClick;
   const fitRef = useRef(fit);
@@ -154,7 +156,7 @@ export default function MapView({ image, geo, points, marker, cell, selected, on
     const m = map.current;
     if (!m) return;
     mk.current?.remove();
-    if (marker && Number.isFinite(marker[0]) && Number.isFinite(marker[1])) {
+    if (marker && Math.abs(marker[0]) <= 90 && Math.abs(marker[1]) <= 180) {   // maplibre throws on out-of-range coordinates (also rejects NaN)
       const el = document.createElement("div");
       el.style.cssText = "width:14px;height:14px;border-radius:50%;background:#173f6b;border:2px solid #fff;box-shadow:0 0 0 1px #16202b";
       mk.current = new maplibregl.Marker({ element: el }).setLngLat([marker[1], marker[0]]).addTo(m);
@@ -168,7 +170,7 @@ export default function MapView({ image, geo, points, marker, cell, selected, on
       <div ref={box} className="h-full w-full" />
       {busy && <div className="absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-line"><div className="sweep h-full w-1/3 bg-accent" /></div>}
       <div className="absolute left-2 top-2">
-        <button onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Map layers" className="flex h-[29px] w-[29px] items-center justify-center rounded-md bg-white shadow-[0_0_0_1px_#dde3ea] hover:bg-paper"><Stack size={15} /></button>
+        <button onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Map layers" className="flex h-9 w-9 items-center justify-center rounded-md bg-white shadow-[0_0_0_1px_#dde3ea] hover:bg-paper"><Stack size={15} /></button>
         {menu && (
           <div className="mt-1 w-44 rounded-md bg-white p-2 text-xs shadow-[0_0_0_1px_#dde3ea,0_8px_24px_rgba(22,32,43,0.10)]">
             <label className="flex items-center gap-2 py-1"><input type="checkbox" checked={base} onChange={(e) => setBase(e.target.checked)} /> Street basemap</label>
@@ -176,7 +178,10 @@ export default function MapView({ image, geo, points, marker, cell, selected, on
           </div>
         )}
       </div>
-      {legend && <div className="absolute left-2 top-[46px] max-w-[250px] rounded-md bg-white/95 p-2.5 shadow-[0_0_0_1px_#dde3ea]">{legend}</div>}
+      {legend && (showLegend
+        ? <div className="absolute left-2 top-[52px] max-w-[210px] rounded-md bg-white/95 p-2.5 text-xs shadow-[0_0_0_1px_#dde3ea] sm:max-w-[250px]">
+            <button onClick={() => setShowLegend(false)} className="float-right -mr-1 -mt-1 h-7 w-7 text-muted hover:text-ink" aria-label="Hide legend">×</button>{legend}</div>
+        : <button onClick={() => setShowLegend(true)} className="absolute left-2 top-[52px] h-9 rounded-md bg-white px-2.5 text-xs shadow-[0_0_0_1px_#dde3ea]">Legend</button>)}
     </div>
   );
 }

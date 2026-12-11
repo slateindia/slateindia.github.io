@@ -34,7 +34,8 @@ export default function Comparison() {
         </div>
         <p className="max-w-[80ch] text-xs leading-relaxed text-muted">Susceptibility: five-fold cross-validation on 1° spatial blocks. The rows from "Boosting ensemble" to PIBE add one component at a time; PIBE trades some agreement with the catalogue for less dependence on where landslides are reported. Rainfall triggering: thresholds first, then the machine-learning nowcasts; the holdout is dominated by events of 2013 to 2016.</p>
         <Card title="Susceptibility metrics"><Table rows={withIntervals(susc, ["AUC", "AP"])} cols={["model", "AUC", "AP", "precision_top1", "recall_top5", "flat_top10"]} labels={INTERVAL} /></Card>
-        <Card title="Susceptibility AUC by source of the landslide records"><Table rows={c.T_susc_by_source.map((r: any) => ({ ...r, "Unnamed: 0": MODEL_NAMES[r["Unnamed: 0"]] ?? r["Unnamed: 0"] }))} /></Card>
+        <Card title="Susceptibility AUC by source of the landslide records"><Table rows={c.T_susc_by_source.filter((r: any) => r["Unnamed: 0"] !== "V4").map((r: any) =>   // V4 is the study's internal name of PIBE (same row twice)
+ ({ ...r, "Unnamed: 0": MODEL_NAMES[r["Unnamed: 0"]] ?? r["Unnamed: 0"] }))} /></Card>
         <Card title="Rainfall thresholds and nowcasts on the 2013 to 2025 holdout"><Table rows={withIntervals(thr, ["TSS", "AUC", "POD5"])} cols={["method", "TSS", "POD", "POFD", "alert_rate", "AUC", "POD5"]} labels={INTERVAL} /></Card>
         {ev && <Card title="All cell-days against cell-days within rainfall events"><Table rows={ev.rows.map((r: string[]) => Object.fromEntries(ev.header.map((h: string, i: number) => [h, r[i]])))} /><p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-muted">{ev.footnote}</p></Card>}
       </div>

@@ -21,7 +21,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
     { href: "/sensitivity", label: "Sensitivity", hint: "How results respond to modelling choices" },
   ] },
   { label: "Methods", items: [
-    { href: "/explainer", label: "How PIBE is built", hint: "The bias-adjusted susceptibility ensemble" },
+    { href: "/explainer", label: "How the susceptibility map is built", hint: "PIBE, the bias-adjusted ensemble" },
     { href: "/methods", label: "Methods summary", hint: "Data, models and validation design" },
     { href: "/manual", label: "User manual", hint: "Guide and scientific background, also as PDF" },
   ] },

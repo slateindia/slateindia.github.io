@@ -464,7 +464,7 @@ export async function route(path: string, q: Record<string, any> = {}, body?: an
         const sactR = th.results["SACT (event-conditional)"], t1R = th.results[TIER1[tier1] === "MaCumBA-type I-D" ? "MaCumBA-type I-D" : TIER1[tier1]];
         return {
           susceptibility: { pibe_class: su.pibe_class ?? null, pibe_percentile: su.pibe_percentile ?? null, contributions: sw },
-          rainfall: th.in_event ? `Event rainfall is ${th.inputs.E.toFixed(1)} mm over ${th.inputs.D} days (${th.inputs.A30.toFixed(1)} mm fell in the 30 days before the event; daily rainfall ${th.inputs.R0.toFixed(1)} mm).`
+          rainfall: th.in_event ? `Event rainfall is ${th.inputs.E.toFixed(1)} mm over ${th.inputs.D} ${th.inputs.D === 1 ? "day" : "days"} (${th.inputs.A30.toFixed(1)} mm fell in the 30 days before the event; daily rainfall ${th.inputs.R0.toFixed(1)} mm).`
             : `No rainfall event is ongoing (daily rainfall ${th.inputs.R0.toFixed(1)} mm; an event needs a wet day of at least 1 mm and ends after 2 dry days).`,
           threshold: { sact: { threshold_E_mm: sactR.threshold_E_mm, observed_E_mm: th.inputs.E, exceeded: sactR.exceeded, probability_given_event: sactR.probability_given_event, p_star: p.sact.p_star },
                        tier1: { method: TIER1[tier1], threshold_E_mm: t1R.threshold_E_mm, observed_E_mm: th.inputs.E, exceeded: t1R.exceeded } },

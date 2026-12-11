@@ -45,7 +45,7 @@ Date fields accept any day in the archived IMD record (1991-01-01 to 2025-12-31)
 
 ### 2.4 Terms used in the interface
 
-Hover over dotted-underlined terms to see their definitions.
+Dotted-underlined terms show their definition when you point at them with a mouse, or when you tap them on a touch screen.
 
 | Term | Meaning |
 |---|---|

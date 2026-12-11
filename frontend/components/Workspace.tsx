@@ -17,7 +17,7 @@ export default function Workspace({ title, toolbar, map, panel, below }: { title
           {below}
         </div>
       </div>
-      <aside className="min-h-0 border-t border-line bg-white lg:overflow-auto lg:border-l lg:border-t-0">{panel}</aside>
+      <aside id="panel" className="min-h-0 scroll-mt-14 border-t border-line bg-white lg:overflow-auto lg:border-l lg:border-t-0">{panel}</aside>
     </main>
   );
 }

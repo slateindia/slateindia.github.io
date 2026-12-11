@@ -15,8 +15,17 @@ export const GLOSSARY: Record<string, string> = {
   AP: "Average precision; its no-skill value equals the recorded-positive fraction.",
 };
 
+/** Term with its definition: shown on mouse hover (title) and toggled by a tap or a click for touch screens. */
 export function Tip({ term, children }: { term: string; children?: ReactNode }) {
-  return <abbr className="cursor-help no-underline decoration-dotted underline-offset-2 hover:underline" title={GLOSSARY[term] ?? term}>{children ?? term}</abbr>;
+  const [open, setOpen] = useState(false);
+  const def = GLOSSARY[term] ?? term;
+  return (
+    <span className="relative">
+      <button type="button" onClick={() => setOpen(!open)} onBlur={() => setOpen(false)} aria-expanded={open} title={def}
+        className="cursor-help text-left underline decoration-dotted underline-offset-2">{children ?? term}</button>
+      {open && <span role="tooltip" className="absolute left-0 top-full z-20 mt-1 block w-56 rounded-md bg-ink px-2.5 py-1.5 text-xs font-normal leading-snug text-white shadow-lg">{def}</span>}
+    </span>
+  );
 }
 
 /** Research-output notice. `strong` is the full statement used on pages that combine products. */

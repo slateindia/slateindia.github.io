@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Card, PageHead } from "@/components/ui";
+import { Card, PageHead, Status } from "@/components/ui";
 import { get } from "@/lib/api";
 import Read from "@/components/Read";
 
 export default function Methods() {
   const [n, setN] = useState<any>(null);
-  useEffect(() => { get("/api/comparison").then((c) => setN(c.numbers)).catch(() => null); }, []);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => { get("/api/comparison").then((c) => setN(c.numbers)).catch((e) => setErr(e.message)); }, []);
   const S: [string, string][] = [
     ["1. Inventory", `${n?.n_records_raw ?? "…"} raw records from 13 sources were harmonised to ${n?.n_records_clean ?? "…"} records (${n?.year_min ?? ""}-${n?.year_max ?? ""}). The susceptibility subset keeps rainfall-type failures located within 5 km; the threshold subset keeps rainfall-triggered failures with an exact date and location within 25 km.`],
     ["2. Predictor data", "36 open predictors at 0.05°: terrain (Copernicus GLO-90), rainfall climatology (IMD 1991-2025), soil (SoilGrids 2.0), land cover (WorldCover 2021), tectonics (GEM faults, USGS ComCat), lithology (Generalized Geology of the World), and WorldPop 2020 as a reporting covariate only."],
@@ -29,6 +30,14 @@ export default function Methods() {
   return (
     <Read>
       <PageHead title="Methods" sub="A summary of how the study behind this application was carried out. Every definition used in the tools follows it." />
+      <Card title="In plain words" className="mb-4">
+        <ul className="list-disc space-y-1.5 pl-4 text-sm leading-relaxed">
+          <li><b className="font-medium">Susceptibility</b> says where slopes are prone to fail, whatever the weather. It is a fixed map, built from terrain, soil, rock, land cover and past landslides.</li>
+          <li>A <b className="font-medium">rainfall threshold</b> is a line on a plot of rain against duration: rain above the line resembles the rain that preceded past landslides.</li>
+          <li>A <b className="font-medium">nowcast</b> is a machine-learning model that scores every rainfall cell every day; a high score means the day looks like past landslide days.</li>
+          <li>Abbreviations: AHP (expert-weighted index), FR (frequency ratio), TRIGRS (physics-based slope stability), LR, RF and GBM (machine-learning models), PIBE (the bias-adjusted susceptibility map), SACT (a threshold that also uses climate, antecedent rain and susceptibility), PI-GBM (the nowcast with physics-based inputs).</li>
+        </ul>
+      </Card>
       <Card title="Calibration and test periods">
         <div className="flex gap-1">{SPANS.map(([y, l, w, c, d]) => (
           <div key={y} style={{ flex: w }} className="min-w-0">
@@ -38,13 +47,14 @@ export default function Methods() {
             <p className="mt-1 hidden text-xs leading-relaxed text-muted sm:block">{d}</p>
           </div>))}</div>
       </Card>
-      <div className="mt-4 rounded-md border border-line bg-white px-4 md:columns-2 md:gap-10">
+      <Status loading={!n && !err} error={err} what="Loading the study's numbers" />
+      {n && <div className="mt-4 rounded-md border border-line bg-white px-4 md:columns-2 md:gap-10">
         {S.map(([t, b]) => (
           <section key={t} className="break-inside-avoid border-b border-line py-4 last:border-b-0">
             <h2 className="text-sm font-semibold">{t.replace(/^\d+\. /, "")}</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted">{b}</p>
           </section>))}
-      </div>
+      </div>}
     </Read>
   );
 }
