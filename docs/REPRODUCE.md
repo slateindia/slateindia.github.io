@@ -17,8 +17,8 @@ No GPU, database or server process is needed. The repository takes about 300 MB 
 ## Install
 
 ```bash
-git clone https://github.com/slateindia/slateindia.github.io.git
-cd slateindia.github.io
+git clone https://github.com/kishangeo/slate.git
+cd slate
 npm --prefix frontend ci                       # TypeScript compiler and the site's dependencies
 python -m pip install -r reference/requirements.txt
 ```

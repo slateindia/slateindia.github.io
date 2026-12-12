@@ -284,7 +284,7 @@ Label leakage controlled is not the same as a full historical hindcast: several 
 
 ## 7. Reproducibility and citation
 
-The source code, the published data archive, an independent Python reference implementation and the verification scripts are available at https://github.com/slateindia/slateindia.github.io. The browser engine is tested against the Python reference on 232,224 cell-days (48 dates, every study cell, 16 quantities): rainfall-event features agree exactly, model scores agree to the last digit that each library carries (the XGBoost scores are identical bit for bit on more than 99.99 % of cell-days), and no alert decision differs. The command `npm run verify` repeats the test. The analysis data package, including the harmonised inventory, predictor table, folds, predictions, grids and scripts, is archived on Zenodo.
+The source code, the published data archive, an independent Python reference implementation and the verification scripts are available at https://github.com/kishangeo/slate. The browser engine is tested against the Python reference on 232,224 cell-days (48 dates, every study cell, 16 quantities): rainfall-event features agree exactly, model scores agree to the last digit that each library carries (the XGBoost scores are identical bit for bit on more than 99.99 % of cell-days), and no alert decision differs. The command `npm run verify` repeats the test. The analysis data package, including the harmonised inventory, predictor table, folds, predictions, grids and scripts, is archived on Zenodo.
 
 Please cite SLATE as: Tiwari K (2026) SLATE: Slope Landslide Analytics and Triggering Explorer, version 1.1.0. Zenodo. https://doi.org/10.5281/zenodo.23068752
 
